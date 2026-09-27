@@ -17,6 +17,8 @@ export default function ImageStudio({ token, onSendToChat }: ImageStudioProps) {
   const [resultImage, setResultImage] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [isQuotaExceeded, setIsQuotaExceeded] = useState(false);
+  const [retryCountdown, setRetryCountdown] = useState<number | null>(null);
 
   const stylePresets = [
     { label: 'Photorealistic', desc: 'Ultra-detailed real-world photography' },
@@ -59,6 +61,7 @@ export default function ImageStudio({ token, onSendToChat }: ImageStudioProps) {
 
     setIsProcessing(true);
     setErrorMessage(null);
+    setIsQuotaExceeded(false);
 
     try {
       if (mode === 'create') {
@@ -76,6 +79,10 @@ export default function ImageStudio({ token, onSendToChat }: ImageStudioProps) {
         });
 
         const data = await res.json();
+        if (res.status === 429 || data.isQuotaExceeded) {
+          setIsQuotaExceeded(true);
+          throw new Error(data.error || 'Gemini Image Generation rate limit reached. Please wait a moment.');
+        }
         if (!res.ok) throw new Error(data.error || 'Failed to generate image');
 
         setResultImage(data.imageUrl);
@@ -100,6 +107,10 @@ export default function ImageStudio({ token, onSendToChat }: ImageStudioProps) {
         });
 
         const data = await res.json();
+        if (res.status === 429 || data.isQuotaExceeded) {
+          setIsQuotaExceeded(true);
+          throw new Error(data.error || 'Gemini Image Editing rate limit reached. Please wait a moment.');
+        }
         if (!res.ok) throw new Error(data.error || 'Failed to edit image');
 
         setResultImage(data.imageUrl);
@@ -144,7 +155,7 @@ export default function ImageStudio({ token, onSendToChat }: ImageStudioProps) {
         {/* Model Specs Tag */}
         <div className="inline-flex items-center gap-2 self-start sm:self-auto px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/60 text-xs font-mono text-indigo-600 dark:text-indigo-300">
           <Wand2 size={14} className="text-indigo-500" />
-          gemini-3.1-flash-image-preview
+          gemini-3.1-flash-lite-image
         </div>
       </div>
 
@@ -303,8 +314,30 @@ export default function ImageStudio({ token, onSendToChat }: ImageStudioProps) {
             </div>
           )}
 
-          {/* Error Message */}
-          {errorMessage && (
+          {/* Quota Exceeded Friendly Helper Banner */}
+          {isQuotaExceeded && (
+            <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-200 space-y-2 shadow-lg">
+              <div className="flex items-center gap-2 font-bold text-amber-300">
+                <span>⏱️ API Rate Limit / Quota Exceeded</span>
+              </div>
+              <p className="text-[11px] text-amber-300/80 leading-relaxed">
+                The Gemini free-tier quota for image generation is currently exhausted. Please wait 30–60 seconds before trying again, or upgrade your key in <strong>Settings &gt; Secrets</strong>.
+              </p>
+              <div className="pt-1 flex items-center gap-2">
+                <button
+                  onClick={handleGenerateOrEdit}
+                  disabled={isProcessing}
+                  className="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-500/40 text-[11px] font-bold transition flex items-center gap-1.5"
+                >
+                  <RefreshCw size={12} className={isProcessing ? 'animate-spin' : ''} />
+                  Retry Generation
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* Standard Error Message */}
+          {errorMessage && !isQuotaExceeded && (
             <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/20 text-xs text-rose-400">
               ⚠️ {errorMessage}
             </div>
@@ -319,7 +352,7 @@ export default function ImageStudio({ token, onSendToChat }: ImageStudioProps) {
             {isProcessing ? (
               <>
                 <RefreshCw size={18} className="animate-spin" />
-                {mode === 'create' ? 'Generating with gemini-3.1-flash-image-preview...' : 'Editing with gemini-3.1-flash-image-preview...'}
+                {mode === 'create' ? 'Generating with gemini-3.1-flash-lite-image...' : 'Editing with gemini-3.1-flash-lite-image...'}
               </>
             ) : (
               <>

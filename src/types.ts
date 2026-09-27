@@ -80,3 +80,96 @@ export interface MusicTrack {
   lyrics?: string;
   timestamp: string;
 }
+
+export interface SocialUser {
+  id: string;
+  username: string;
+  displayName: string;
+  avatar: string;
+  bio: string;
+  online: boolean;
+  lastSeen: string;
+  verified?: boolean;
+  streak?: number;
+  statusText?: string;
+  privacySettings?: {
+    whoCanMessage: 'everyone' | 'friends';
+    showOnline: boolean;
+    showReadReceipts: boolean;
+  };
+}
+
+export interface SocialMessage {
+  id: string;
+  conversationId: string;
+  senderId: string;
+  senderUsername: string;
+  senderName: string;
+  senderAvatar: string;
+  text: string;
+  type: 'text' | 'photo' | 'video' | 'voice' | 'file' | 'snap';
+  mediaUrl?: string;
+  fileName?: string;
+  audioDuration?: number;
+  disappearing?: boolean;
+  viewOnce?: boolean;
+  viewedBy?: string[];
+  expiresAt?: string;
+  replyTo?: { id: string; text: string; senderName: string };
+  reactions: Record<string, string[]>; // emoji -> [username]
+  edited?: boolean;
+  status: 'sending' | 'delivered' | 'read';
+  timestamp: string;
+  screenshotAlert?: boolean;
+}
+
+export interface SocialConversation {
+  id: string;
+  type: 'direct' | 'group';
+  name?: string;
+  avatar?: string;
+  participants: SocialUser[];
+  pinned?: boolean;
+  muted?: boolean;
+  disappearingTimer: 'off' | '10s' | '1m' | '24h' | 'view_once';
+  unreadCount: number;
+  lastMessage?: SocialMessage;
+  updatedAt: string;
+}
+
+export interface SocialStory {
+  id: string;
+  userId: string;
+  username: string;
+  userAvatar: string;
+  mediaUrl: string;
+  mediaType: 'photo' | 'video';
+  caption?: string;
+  timestamp: string;
+  expiresAt: string;
+  viewers: string[];
+  filter?: string;
+}
+
+export interface RechargePlan {
+  id: string;
+  title: string;
+  pricePKR: number;
+  credits: number;
+  bonus?: string;
+  popular?: boolean;
+  badge?: string;
+  features: string[];
+}
+
+export interface RechargeTransaction {
+  id: string;
+  amountPKR: number;
+  planId: string;
+  method: 'easypaisa' | 'jazzcash' | 'sadapay' | 'nayapay' | 'raast' | 'card';
+  accountNumber?: string;
+  trxId: string;
+  status: 'completed' | 'processing';
+  timestamp: string;
+  merchantName: string;
+}

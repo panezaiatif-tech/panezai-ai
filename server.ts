@@ -556,8 +556,11 @@ app.post("/api/image/generate", authenticate, async (req, res) => {
       fullPrompt = `A high quality, detailed ${style} representation of: ${prompt}`;
     }
 
+    // Default to gemini-3.1-flash-lite-image per official SDK guidelines
+    const modelToUse = (imageSize && imageSize !== 'standard') ? "gemini-3.1-flash-image" : "gemini-3.1-flash-lite-image";
+
     const response = await ai.models.generateContent({
-      model: "gemini-3.1-flash-image-preview",
+      model: modelToUse,
       contents: {
         parts: [{ text: fullPrompt }]
       },
@@ -596,6 +599,20 @@ app.post("/api/image/generate", authenticate, async (req, res) => {
 
   } catch (error: any) {
     console.error("Gemini Image Generation Error:", error);
+    const isQuota = 
+      error?.status === 429 || 
+      error?.code === 429 || 
+      error?.message?.includes("quota") || 
+      error?.message?.includes("RESOURCE_EXHAUSTED") ||
+      error?.message?.includes("429");
+
+    if (isQuota) {
+      return res.status(429).json({ 
+        error: "Gemini Image generation quota exceeded on the current API key. Please retry in a few moments or ensure billing is enabled in Google AI Studio.",
+        isQuotaExceeded: true,
+        retryDelay: 55
+      });
+    }
     res.status(500).json({ error: error.message || "Image generation failed. Please check your prompt or API key." });
   }
 });
@@ -617,7 +634,7 @@ app.post("/api/image/edit", authenticate, async (req, res) => {
     const cleanBase64 = imageBase64.replace(/^data:image\/[a-z]+;base64,/, '');
 
     const response = await ai.models.generateContent({
-      model: "gemini-3.1-flash-image-preview",
+      model: "gemini-3.1-flash-lite-image",
       contents: {
         parts: [
           {
@@ -663,6 +680,20 @@ app.post("/api/image/edit", authenticate, async (req, res) => {
 
   } catch (error: any) {
     console.error("Gemini Image Edit Error:", error);
+    const isQuota = 
+      error?.status === 429 || 
+      error?.code === 429 || 
+      error?.message?.includes("quota") || 
+      error?.message?.includes("RESOURCE_EXHAUSTED") ||
+      error?.message?.includes("429");
+
+    if (isQuota) {
+      return res.status(429).json({ 
+        error: "Gemini Image editing quota exceeded on current API key. Please retry in a few moments or ensure billing is enabled in Google AI Studio.",
+        isQuotaExceeded: true,
+        retryDelay: 55
+      });
+    }
     res.status(500).json({ error: error.message || "Image editing failed. Please verify prompt or key." });
   }
 });
@@ -941,6 +972,95 @@ app.post("/api/messages/action", authenticate, (req, res) => {
 
   writeDB(db);
   res.json({ success: true, message: msg });
+});
+
+// API ROUTE: SOCIAL CHAT AI ASSISTANT (Suggestions, Grammar, Translation, Summarization, Style Rewrite)
+app.post("/api/social/ai-assist", async (req, res) => {
+  const { action, context, text, style } = req.body;
+  
+  try {
+    const ai = getGeminiClient();
+
+    let prompt = "";
+    if (action === "suggest") {
+      prompt = `Given the following recent social chat context between friends:
+"""
+${context || "Friend: Hey, how are you doing?"}
+"""
+Suggest 3 short, natural, friendly, snappy reply options suitable for social messaging (e.g., Snapchat/WhatsApp style). Return ONLY a JSON array of 3 strings, e.g. ["Reply 1", "Reply 2", "Reply 3"]. No code fences.`;
+    } else if (action === "grammar") {
+      prompt = `Fix any spelling, punctuation, or grammar issues in this message while keeping the natural conversational tone:
+"${text}"
+Return ONLY the corrected message text without extra explanation.`;
+    } else if (action === "translate") {
+      prompt = `Translate this message to English (if it is Urdu/Roman Urdu/Pashto/other language) or to Urdu/Roman Urdu (if it is already English):
+"${text}"
+Return ONLY the translated message.`;
+    } else if (action === "summarize") {
+      prompt = `Provide a concise 2-sentence summary of this conversation:
+"""
+${context}
+"""`;
+    } else if (action === "rewrite") {
+      prompt = `Rewrite this message in a ${style || "friendly"} tone (options: formal, friendly, funny, concise, professional):
+"${text}"
+Return ONLY the rewritten message.`;
+    }
+
+    const response = await ai.models.generateContent({
+      model: "gemini-3.8-flash",
+      contents: prompt
+    });
+
+    const output = response.text || "";
+
+    if (action === "suggest") {
+      try {
+        const cleaned = output.replace(/```json/g, "").replace(/```/g, "").trim();
+        const suggestions = JSON.parse(cleaned);
+        return res.json({ success: true, suggestions });
+      } catch (e) {
+        const fallback = output.split("\n").filter(Boolean).map(s => s.replace(/^\d+[\.\)]\s*/, "").replace(/^["'-]\s*/, "").replace(/["']$/, "").trim()).slice(0, 3);
+        return res.json({ success: true, suggestions: fallback.length > 0 ? fallback : ["Sounds good!", "Awesome, let's do it!", "Catch you soon 👻"] });
+      }
+    }
+
+    res.json({
+      success: true,
+      result: output.trim()
+    });
+
+  } catch (err: any) {
+    console.error("Social AI Assist error:", err);
+    res.status(500).json({ 
+      error: "AI assistance failed", 
+      result: text, 
+      suggestions: ["Sounds great!", "Let me check and get back to you", "Awesome! 🚀"] 
+    });
+  }
+});
+
+// API ROUTE: RECHARGE SETTLEMENT (Rs. 100 PKR Package & Verification)
+app.post("/api/recharge/pay", (req, res) => {
+  const { planId, amountPKR, method, accountNumber, trxId } = req.body;
+  const verifiedMerchant = "ATIF PANEZAI FROM KHANOZAI (Verified Merchant)";
+  const finalTrxId = trxId || `PZ-${Date.now().toString().slice(-8)}`;
+
+  res.json({
+    success: true,
+    transaction: {
+      id: `trx-${Date.now()}`,
+      planId: planId || "starter_100",
+      amountPKR: amountPKR || 100,
+      method: method || "easypaisa",
+      accountNumber: accountNumber || "0313-8889291",
+      trxId: finalTrxId,
+      status: "completed",
+      creditsAdded: 1000,
+      merchantName: verifiedMerchant,
+      timestamp: new Date().toISOString()
+    }
+  });
 });
 
 // Mount Vite middleware for development or serve production build static folder

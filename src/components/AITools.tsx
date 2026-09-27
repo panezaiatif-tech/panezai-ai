@@ -3,7 +3,7 @@ import {
   PenTool, Brain, Code, Briefcase, Sparkles, Mail, FileText, SpellCheck, 
   AlignLeft, Languages, GraduationCap, ClipboardList, Layers, FileCheck, 
   Cpu, Terminal, HelpCircle, Layout, Lightbulb, TrendingUp, Presentation, 
-  ShoppingBag, BookOpen, Image, Video, ArrowRight, MessageSquare 
+  ShoppingBag, BookOpen, Image, Video, ArrowRight, MessageSquare, Mic 
 } from 'lucide-react';
 import { AIMode } from '../types';
 
@@ -48,7 +48,8 @@ export default function AITools({ onSelectTool }: AIToolsProps) {
         { name: 'Essay Writer', desc: 'Generate outlines or complete academic/structured essays.', icon: <FileText size={16} />, mode: 'writing', prompt: 'I want you to act as an academic research essay writer. Guide me or write an outline with rich references and logical layout arguments.' },
         { name: 'Grammar Corrector', desc: 'Polish your text, improve syntax and sentence flow.', icon: <SpellCheck size={16} />, mode: 'writing', prompt: 'I want you to act as a rigorous grammar checker and editorial polisher. Correct all mistakes, suggest phrasing improvements, and explain changes.' },
         { name: 'Summarizer', desc: 'Condense articles, papers, or logs into clear takeaways.', icon: <AlignLeft size={16} />, mode: 'writing', prompt: 'I want you to act as an intelligence summarizer. Compress my text into clean bullet points, core concepts, and key action items.' },
-        { name: 'Translator', desc: 'Translate text between 9+ languages with cultural nuance.', icon: <Languages size={16} />, mode: 'writing', prompt: 'I want you to act as a professional translator. Accurately translate my input into the target language with natural phrasing and correct cultural idioms.' }
+        { name: 'Translator', desc: 'Translate text between 9+ languages with cultural nuance.', icon: <Languages size={16} />, mode: 'writing', prompt: 'I want you to act as a professional translator. Accurately translate my input into the target language with natural phrasing and correct cultural idioms.' },
+        { name: 'Audio Speech Transcriber', desc: 'Transcribe speech, lectures & voice notes into structured text using gemini-3.5-transcribe.', icon: <Mic size={16} />, mode: 'general', prompt: 'I want you to act as an expert speech-to-text analyst. I will provide spoken words or an audio transcript. Format it with clean punctuation, highlight key action items, and create a structured summary.' }
       ]
     },
     {

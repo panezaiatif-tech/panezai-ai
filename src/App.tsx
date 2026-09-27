@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Home, MessageSquare, Image, Briefcase, Settings, User, Sparkles, Menu, X, ArrowLeft, LogOut, Code, GraduationCap, Video, Disc3, Mic, Film } from 'lucide-react';
+import { Home, MessageSquare, Image, Briefcase, Settings, User, Sparkles, Menu, X, ArrowLeft, LogOut, Code, GraduationCap, Video, Disc3, Mic, Film, AudioLines } from 'lucide-react';
 import LandingPage from './components/LandingPage';
 import Sidebar from './components/Sidebar';
 import AIChat from './components/AIChat';
@@ -9,7 +9,12 @@ import SettingsPage from './components/SettingsPage';
 import ImageStudio from './components/ImageStudio';
 import VideoStudio from './components/VideoStudio';
 import MusicStudio from './components/MusicStudio';
+import TranscribeStudio from './components/TranscribeStudio';
 import LiveVoiceModal from './components/LiveVoiceModal';
+import SocialChatContainer from './components/SocialChat/SocialChatContainer';
+import RechargeModal from './components/RechargeModal';
+import PanezaiLogo from './components/PanezaiLogo';
+import PanezaiChatLogo from './components/SocialChat/PanezaiChatLogo';
 import { Conversation, Message, AIMode, UserProfile, UsageStats, FileMetadata } from './types';
 
 export default function App() {
@@ -18,9 +23,12 @@ export default function App() {
   const [stats, setStats] = useState<UsageStats>({ totalChats: 0, totalMessages: 0, filesAnalyzed: 0, imagesCreated: 0 });
   const [conversations, setConversations] = useState<Conversation[]>([]);
   const [activeConvId, setActiveConvId] = useState<string | null>(null);
-  const [activeTab, setActiveTab] = useState<string>('home'); // home, chats, images, video, music, tools, settings, profile
+  const [activeTab, setActiveTab] = useState<string>('home'); // home, chats, social, images, video, music, tools, settings, profile
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [isLiveVoiceOpen, setIsLiveVoiceOpen] = useState(false);
+  const [isRechargeModalOpen, setIsRechargeModalOpen] = useState(false);
+  const [rechargeInitialTab, setRechargeInitialTab] = useState<'recharge' | 'plans'>('recharge');
+  const [userBalance, setUserBalance] = useState<number>(1000);
   const [isGenerating, setIsGenerating] = useState(false);
   const abortControllerRef = useRef<AbortController | null>(null);
 
@@ -622,6 +630,8 @@ export default function App() {
         onClearAllConversations={handleClearAllConversations}
         onOpenLiveVoice={() => setIsLiveVoiceOpen(true)}
         onSelectTab={(tab) => setActiveTab(tab)}
+        onOpenRecharge={() => { setRechargeInitialTab('recharge'); setIsRechargeModalOpen(true); }}
+        onOpenUpgrade={() => { setRechargeInitialTab('plans'); setIsRechargeModalOpen(true); }}
         activeTab={activeTab}
         isOpen={isSidebarOpen}
         onClose={() => setIsSidebarOpen(false)}
@@ -639,17 +649,26 @@ export default function App() {
             >
               <Menu size={16} />
             </button>
-            <span className="text-xs font-extrabold tracking-wider bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">PANEZAI AI</span>
+            <PanezaiLogo size="xs" variant="badge" />
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5">
+            <button
+              onClick={() => { setRechargeInitialTab('recharge'); setIsRechargeModalOpen(true); }}
+              className="px-2 py-1 rounded-full bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 text-[10px] font-extrabold flex items-center gap-1 shadow-sm"
+              title="Recharge Rs. 100 PKR"
+            >
+              Rs. 100
+            </button>
+
             <button
               onClick={() => setIsLiveVoiceOpen(true)}
               className="px-2.5 py-1 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-bold flex items-center gap-1 shadow-sm"
               title="Start Gemini 3.8 Live voice conversation"
             >
-              <Mic size={12} /> Live Call
+              <Mic size={12} /> Live
             </button>
+
             <button 
               onClick={() => setActiveTab('profile')}
               className="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-900 text-xs font-semibold"
@@ -675,7 +694,16 @@ export default function App() {
               onClick={() => setActiveTab('chats')}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${activeTab === 'chats' ? 'bg-indigo-600 text-white shadow shadow-indigo-600/10' : 'text-slate-500 hover:text-slate-900 hover:dark:text-white'}`}
             >
-              <MessageSquare size={13} /> Chat
+              <MessageSquare size={13} /> AI Chat
+            </button>
+
+            {/* Snapchat-Style Social Chat Tab with Stylish Chat Logo */}
+            <button 
+              onClick={() => setActiveTab('social')}
+              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-2 ${activeTab === 'social' ? 'bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow shadow-purple-600/20' : 'text-purple-400 hover:bg-purple-500/10 border border-purple-500/20'}`}
+            >
+              <PanezaiChatLogo size="xs" variant="icon" />
+              <span>Social Chat</span>
             </button>
 
             <button 
@@ -699,6 +727,14 @@ export default function App() {
               <Disc3 size={13} className="text-emerald-400" /> Lyria Music
             </button>
 
+            {/* Dedicated Audio Transcription Tab */}
+            <button 
+              onClick={() => setActiveTab('transcribe')}
+              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${activeTab === 'transcribe' ? 'bg-purple-600 text-white shadow shadow-purple-600/20' : 'text-slate-500 hover:text-slate-900 hover:dark:text-white'}`}
+            >
+              <AudioLines size={13} className="text-purple-400" /> Transcribe
+            </button>
+
             <button 
               onClick={() => setActiveTab('tools')}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${activeTab === 'tools' ? 'bg-indigo-600 text-white shadow shadow-indigo-600/10' : 'text-slate-500 hover:text-slate-900 hover:dark:text-white'}`}
@@ -707,7 +743,26 @@ export default function App() {
             </button>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
+            {/* Dedicated Rs. 100 Recharge Button */}
+            <button
+              onClick={() => { setRechargeInitialTab('recharge'); setIsRechargeModalOpen(true); }}
+              className="px-3 py-1.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 font-extrabold text-xs flex items-center gap-1.5 transition shadow-sm hover:scale-105 active:scale-95"
+              title="Instant Recharge Rs. 100 PKR"
+            >
+              <span>💳 Rs. 100</span>
+            </button>
+
+            {/* Upgrade Button */}
+            <button
+              onClick={() => { setRechargeInitialTab('plans'); setIsRechargeModalOpen(true); }}
+              className="px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500/20 via-yellow-500/20 to-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 font-bold text-xs flex items-center gap-1.5 transition shadow-sm"
+              title="Upgrade to PANEZAI AI Pro"
+            >
+              <Sparkles size={12} className="text-yellow-400" />
+              <span>Upgrade</span>
+            </button>
+
             {/* Live Voice Assistant Call CTA Button */}
             <button
               onClick={() => setIsLiveVoiceOpen(true)}
@@ -718,13 +773,7 @@ export default function App() {
               <span>Live Voice</span>
             </button>
 
-            {/* Quick Profile stats header display */}
-            <div className="hidden xl:flex items-center gap-3 text-[10px] text-slate-400 font-bold uppercase tracking-wider pl-2 border-l border-slate-200 dark:border-slate-800">
-              <span>Chats: <strong className="text-slate-900 dark:text-white">{stats.totalChats}</strong></span>
-              <span>Images: <strong className="text-slate-900 dark:text-white">{stats.imagesCreated}</strong></span>
-            </div>
-
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-1.5 pl-1 border-l border-slate-200 dark:border-slate-800">
               <button 
                 onClick={() => setActiveTab('profile')}
                 className={`p-2 rounded-xl border transition ${activeTab === 'profile' ? 'bg-slate-100 dark:bg-slate-800 border-indigo-500/20 text-indigo-600 dark:text-indigo-400' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-500 hover:text-slate-900'}`}
@@ -783,6 +832,19 @@ export default function App() {
             />
           )}
 
+          {/* Snapchat-Style Social Chat System */}
+          {activeTab === 'social' && (
+            <SocialChatContainer 
+              currentUser={{
+                name: user?.name || 'Atif Panezai',
+                email: user?.email || 'panezaiatif@gmail.com'
+              }}
+              token={token}
+              onOpenRecharge={() => { setRechargeInitialTab('recharge'); setIsRechargeModalOpen(true); }}
+              onOpenUpgrade={() => { setRechargeInitialTab('plans'); setIsRechargeModalOpen(true); }}
+            />
+          )}
+
           {(activeTab === 'images' || activeTab === 'create') && (
             <ImageStudio 
               token={token} 
@@ -802,6 +864,17 @@ export default function App() {
             <MusicStudio token={token} />
           )}
 
+          {activeTab === 'transcribe' && (
+            <TranscribeStudio 
+              token={token} 
+              onSendToChat={(transcript) => {
+                handleNewChat('general').then(() => {
+                  setTimeout(() => handleSendMessage(`Here is a voice transcript generated by PANEZAI AI Audio Studio:\n\n"${transcript}"\n\nPlease summarize the key points, analyze action items, and provide a clear overview.`), 400);
+                });
+              }}
+            />
+          )}
+
           {activeTab === 'tools' && (
             <AITools 
               onSelectTool={(mode, prompt, toolTitle) => {
@@ -818,6 +891,8 @@ export default function App() {
               stats={stats}
               onLogout={handleLogout}
               onNavigateToTab={(tab) => setActiveTab(tab)}
+              onOpenRecharge={() => { setRechargeInitialTab('recharge'); setIsRechargeModalOpen(true); }}
+              onOpenUpgrade={() => { setRechargeInitialTab('plans'); setIsRechargeModalOpen(true); }}
             />
           )}
 
@@ -849,7 +924,16 @@ export default function App() {
             className={`flex flex-col items-center justify-center p-1.5 transition-colors duration-150 ${activeTab === 'chats' ? 'text-indigo-600' : 'text-slate-400'}`}
           >
             <MessageSquare size={18} />
-            <span className="text-[9px] font-bold mt-0.5">Chats</span>
+            <span className="text-[9px] font-bold mt-0.5">AI Chat</span>
+          </button>
+
+          {/* Social Chat & Snaps */}
+          <button 
+            onClick={() => setActiveTab('social')}
+            className={`flex flex-col items-center justify-center p-1.5 transition-colors duration-150 ${activeTab === 'social' ? 'text-purple-400 font-extrabold' : 'text-slate-400'}`}
+          >
+            <PanezaiChatLogo size="xs" variant="icon" />
+            <span className="text-[9px] font-bold mt-0.5">Social</span>
           </button>
 
           <button 
@@ -877,14 +961,6 @@ export default function App() {
             <Film size={18} />
             <span className="text-[9px] font-bold mt-0.5">Videos</span>
           </button>
-
-          <button 
-            onClick={() => setActiveTab('tools')}
-            className={`flex flex-col items-center justify-center p-1.5 transition-colors duration-150 ${activeTab === 'tools' ? 'text-indigo-600' : 'text-slate-400'}`}
-          >
-            <Briefcase size={18} />
-            <span className="text-[9px] font-bold mt-0.5">Tools</span>
-          </button>
         </nav>
 
       </div>
@@ -894,6 +970,15 @@ export default function App() {
         isOpen={isLiveVoiceOpen}
         onClose={() => setIsLiveVoiceOpen(false)}
         token={token}
+      />
+
+      {/* Recharge and Upgrade Modal with Rs. 100 default package */}
+      <RechargeModal
+        isOpen={isRechargeModalOpen}
+        onClose={() => setIsRechargeModalOpen(false)}
+        userBalance={userBalance}
+        onBalanceUpdate={(newBal) => setUserBalance(newBal)}
+        initialTab={rechargeInitialTab}
       />
 
     </div>

@@ -1,15 +1,18 @@
 import React from 'react';
 import { User, MessageSquare, FileText, Image, Shield, Sparkles, Globe, Volume2, Bell, Settings, LogOut } from 'lucide-react';
 import { UserProfile, UsageStats } from '../types';
+import PanezaiLogo from './PanezaiLogo';
 
 interface ProfilePageProps {
   user: UserProfile | null;
   stats: UsageStats;
   onLogout: () => void;
   onNavigateToTab: (tab: string) => void;
+  onOpenRecharge?: () => void;
+  onOpenUpgrade?: () => void;
 }
 
-export default function ProfilePage({ user, stats, onLogout, onNavigateToTab }: ProfilePageProps) {
+export default function ProfilePage({ user, stats, onLogout, onNavigateToTab, onOpenRecharge, onOpenUpgrade }: ProfilePageProps) {
   if (!user) return null;
 
   const getAvatarFallback = (pic: string) => {
@@ -54,6 +57,38 @@ export default function ProfilePage({ user, stats, onLogout, onNavigateToTab }: 
         >
           <LogOut size={14} /> Log Out
         </button>
+      </div>
+
+      {/* Upgrade & Recharge Card Section */}
+      <div className="p-6 rounded-2xl bg-gradient-to-r from-purple-900/30 via-slate-900 to-emerald-950/30 border border-purple-500/30 shadow-lg mb-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+          <div className="flex items-center gap-2">
+            <span className="px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-gradient-to-r from-amber-500 to-yellow-500 text-slate-950 shadow-sm">
+              Pro Member Tier
+            </span>
+            <span className="text-xs font-bold text-white">Active Balance: 1,000 Credits</span>
+          </div>
+          <h3 className="text-base font-black text-white mt-1">💳 RECHARGE — Rs. 100 PKR</h3>
+          <p className="text-xs text-slate-300 mt-0.5">
+            Instant Pakistani gateway top-up (Easypaisa, JazzCash, Raast) to verified merchant <strong>ATIF PANEZAI FROM KHANOZAI</strong>.
+          </p>
+        </div>
+
+        <div className="flex items-center gap-2.5 shrink-0 w-full sm:w-auto">
+          <button
+            onClick={onOpenRecharge}
+            className="flex-1 sm:flex-initial px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-md transition"
+          >
+            Recharge Rs. 100
+          </button>
+          <button
+            onClick={onOpenUpgrade}
+            className="flex-1 sm:flex-initial px-4 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-bold text-xs shadow-md transition flex items-center justify-center gap-1.5"
+          >
+            <Sparkles size={13} className="text-yellow-300" />
+            <span>⭐ Upgrade Pro</span>
+          </button>
+        </div>
       </div>
 
       {/* Stats Cards Section */}
@@ -161,10 +196,8 @@ export default function ProfilePage({ user, stats, onLogout, onNavigateToTab }: 
       </div>
 
       {/* Brand & Creator Attribution */}
-      <div className="mt-8 p-4 rounded-2xl bg-indigo-500/5 border border-indigo-500/10 text-center">
-        <p className="text-xs text-slate-500 dark:text-slate-400">
-          <strong>PANEZAI AI</strong> • Premium AI Experience
-        </p>
+      <div className="mt-8 p-5 rounded-2xl bg-indigo-500/5 border border-indigo-500/10 text-center flex flex-col items-center justify-center gap-2">
+        <PanezaiLogo size="sm" variant="badge" />
         <p className="text-[10px] text-indigo-600 dark:text-indigo-400 font-bold tracking-wide mt-1 uppercase">
           PANEZAI AI was created by ATIF PANEZAI FROM KHANOZAI.
         </p>

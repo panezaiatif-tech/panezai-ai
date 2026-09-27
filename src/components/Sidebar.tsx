@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
-import { Plus, Search, MessageSquare, Pin, Trash2, Edit3, X, Check, Brain, Code, PenTool, Image as ImageIcon, Sparkles, Mic, Film, Disc3, Radio } from 'lucide-react';
+import { Plus, Search, MessageSquare, Pin, Trash2, Edit3, X, Check, Brain, Code, PenTool, Image as ImageIcon, Sparkles, Mic, Film, Disc3, Radio, AudioLines } from 'lucide-react';
 import { Conversation, AIMode } from '../types';
+import PanezaiLogo from './PanezaiLogo';
+import PanezaiChatLogo from './SocialChat/PanezaiChatLogo';
 
 interface SidebarProps {
   conversations: Conversation[];
@@ -13,6 +15,8 @@ interface SidebarProps {
   onClearAllConversations: () => void;
   onOpenLiveVoice: () => void;
   onSelectTab: (tab: string) => void;
+  onOpenRecharge?: () => void;
+  onOpenUpgrade?: () => void;
   activeTab: string;
   isOpen: boolean;
   onClose: () => void;
@@ -29,6 +33,8 @@ export default function Sidebar({
   onClearAllConversations,
   onOpenLiveVoice,
   onSelectTab,
+  onOpenRecharge,
+  onOpenUpgrade,
   activeTab,
   isOpen,
   onClose
@@ -114,17 +120,9 @@ export default function Sidebar({
         ${isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
         lg:relative lg:translate-x-0 h-full
       `}>
-        {/* Top Header */}
+        {/* Top Header with Professional Logo */}
         <div className="p-4 border-b border-slate-800 flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-indigo-600 via-purple-600 to-pink-600 flex items-center justify-center">
-              <span className="font-extrabold text-white text-xs tracking-tighter">PA</span>
-            </div>
-            <div>
-              <span className="text-sm font-bold text-white tracking-tight">PANEZAI AI</span>
-              <span className="block text-[8px] text-slate-400 font-semibold tracking-widest uppercase">Think. Create. Learn.</span>
-            </div>
-          </div>
+          <PanezaiLogo size="sm" />
           <button 
             className="lg:hidden text-slate-400 hover:text-white p-1"
             onClick={onClose}
@@ -165,46 +163,100 @@ export default function Sidebar({
             <span className="text-[9px] px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 font-mono">gemini-3.8-live</span>
           </button>
 
+          {/* Stylish Snapchat-Style Social Chat CTA with bespoke Chat Logo */}
+          <button
+            onClick={() => { onSelectTab('social'); onClose(); }}
+            className={`w-full py-2.5 px-3 rounded-xl border font-bold text-xs tracking-wide flex items-center justify-between transition group shadow-md ${
+              activeTab === 'social'
+                ? 'bg-gradient-to-r from-purple-600 to-pink-600 border-pink-400 text-white shadow-purple-600/30'
+                : 'bg-gradient-to-r from-purple-950/70 via-slate-900 to-pink-950/70 hover:from-purple-900/90 hover:to-pink-900/90 border-purple-500/40 text-purple-200'
+            }`}
+          >
+            <div className="flex items-center gap-2.5">
+              <PanezaiChatLogo size="xs" variant="icon" />
+              <div className="flex flex-col text-left">
+                <span className="text-xs font-black tracking-tight text-white flex items-center gap-1">
+                  PANEZAI Chat
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                </span>
+                <span className="text-[9px] text-purple-300/80 font-medium">Snaps, Calls & Stories</span>
+              </div>
+            </div>
+            <span className="text-[9px] px-1.5 py-0.5 rounded bg-purple-500/30 text-purple-200 font-bold uppercase tracking-wider">
+              Social
+            </span>
+          </button>
+
           {/* Quick AI Studios Directory */}
           <div className="pt-1 space-y-1">
             <div className="text-[9px] font-bold text-slate-400 uppercase tracking-wider px-1">
-              Creative Studios
+              Creative & Audio Studios
             </div>
-            <div className="grid grid-cols-3 gap-1">
+            <div className="grid grid-cols-2 gap-1.5">
               <button
                 onClick={() => { onSelectTab('images'); onClose(); }}
-                className={`py-1.5 px-2 rounded-lg text-[10px] font-bold border transition flex items-center justify-center gap-1 ${
+                className={`py-1.5 px-2 rounded-lg text-[10px] font-bold border transition flex items-center justify-center gap-1.5 ${
                   activeTab === 'images'
                     ? 'bg-indigo-600/20 border-indigo-500/50 text-indigo-300'
                     : 'bg-slate-900/60 border-slate-800 text-slate-400 hover:text-white'
                 }`}
                 title="Create and edit images with gemini-3.1-flash-image-preview"
               >
-                <Sparkles size={11} className="text-indigo-400" /> Images
+                <Sparkles size={12} className="text-indigo-400" /> Images
               </button>
               <button
                 onClick={() => { onSelectTab('video'); onClose(); }}
-                className={`py-1.5 px-2 rounded-lg text-[10px] font-bold border transition flex items-center justify-center gap-1 ${
+                className={`py-1.5 px-2 rounded-lg text-[10px] font-bold border transition flex items-center justify-center gap-1.5 ${
                   activeTab === 'video'
                     ? 'bg-pink-600/20 border-pink-500/50 text-pink-300'
                     : 'bg-slate-900/60 border-slate-800 text-slate-400 hover:text-white'
                 }`}
                 title="Generate video with Veo 3"
               >
-                <Film size={11} className="text-pink-400" /> Videos
+                <Film size={12} className="text-pink-400" /> Videos
               </button>
               <button
                 onClick={() => { onSelectTab('music'); onClose(); }}
-                className={`py-1.5 px-2 rounded-lg text-[10px] font-bold border transition flex items-center justify-center gap-1 ${
+                className={`py-1.5 px-2 rounded-lg text-[10px] font-bold border transition flex items-center justify-center gap-1.5 ${
                   activeTab === 'music'
                     ? 'bg-emerald-600/20 border-emerald-500/50 text-emerald-300'
                     : 'bg-slate-900/60 border-slate-800 text-slate-400 hover:text-white'
                 }`}
                 title="Generate music with Lyria 3"
               >
-                <Disc3 size={11} className="text-emerald-400" /> Music
+                <Disc3 size={12} className="text-emerald-400" /> Music
+              </button>
+              <button
+                onClick={() => { onSelectTab('transcribe'); onClose(); }}
+                className={`py-1.5 px-2 rounded-lg text-[10px] font-bold border transition flex items-center justify-center gap-1.5 ${
+                  activeTab === 'transcribe'
+                    ? 'bg-purple-600/20 border-purple-500/50 text-purple-300'
+                    : 'bg-slate-900/60 border-slate-800 text-slate-400 hover:text-white'
+                }`}
+                title="Transcribe audio with gemini-3.5-transcribe"
+              >
+                <AudioLines size={12} className="text-purple-400" /> Transcribe
               </button>
             </div>
+          </div>
+
+          {/* Dedicated Recharge & Upgrade Row */}
+          <div className="grid grid-cols-2 gap-1.5 pt-1">
+            <button
+              onClick={() => { onOpenRecharge?.(); onClose(); }}
+              className="py-1.5 px-2 rounded-xl bg-emerald-950/50 hover:bg-emerald-900/70 border border-emerald-500/30 text-emerald-300 font-bold text-[10px] flex items-center justify-center gap-1 transition shadow-sm"
+              title="Recharge Rs. 100 PKR"
+            >
+              <span>💳 Rs. 100 Recharge</span>
+            </button>
+            <button
+              onClick={() => { onOpenUpgrade?.(); onClose(); }}
+              className="py-1.5 px-2 rounded-xl bg-gradient-to-r from-amber-600/30 to-yellow-600/30 hover:from-amber-600/50 hover:to-yellow-600/50 border border-amber-500/30 text-amber-300 font-bold text-[10px] flex items-center justify-center gap-1 transition shadow-sm"
+              title="Upgrade to PANEZAI AI Pro"
+            >
+              <Sparkles size={11} className="text-yellow-400" />
+              <span>⭐ Upgrade</span>
+            </button>
           </div>
 
           {/* Quick Filter Search */}

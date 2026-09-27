@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
-import { Sparkles, ArrowRight, Brain, Code, PenTool, Search, MessageSquare, Mic, FileText, Image, Shield, Users, Mail, Lock, Globe } from 'lucide-react';
+import { Sparkles, ArrowRight, Brain, Code, PenTool, Search, MessageSquare, Mic, FileText, Image, Shield, Users, Mail, Lock, Globe, AudioLines } from 'lucide-react';
 import { motion } from 'motion/react';
+import PanezaiLogo from './PanezaiLogo';
+import PanezaiChatLogo from './SocialChat/PanezaiChatLogo';
 
 interface LandingPageProps {
   onLoginSuccess: (token: string, user: any) => void;
@@ -100,15 +102,7 @@ export default function LandingPage({ onLoginSuccess }: LandingPageProps) {
 
       {/* Header Bar */}
       <header className="relative z-10 max-w-7xl mx-auto w-full px-6 py-6 flex justify-between items-center border-b border-white/5 bg-slate-950/20 backdrop-blur-md">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-purple-600 to-pink-600 flex items-center justify-center shadow-lg shadow-indigo-500/20">
-            <span className="font-extrabold text-white tracking-tighter text-lg">PA</span>
-          </div>
-          <div>
-            <span className="text-xl font-extrabold tracking-tight bg-gradient-to-r from-white via-slate-100 to-indigo-200 bg-clip-text text-transparent">PANEZAI AI</span>
-            <span className="hidden md:block text-[10px] text-slate-400 font-medium tracking-widest uppercase">Think. Create. Learn.</span>
-          </div>
-        </div>
+        <PanezaiLogo size="md" />
         <div className="flex items-center gap-4">
           <a href="#features" className="text-xs text-slate-400 hover:text-white transition font-medium hidden sm:inline-block">Features</a>
           <a href="#auth-section" className="px-4 py-2 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 text-xs font-semibold tracking-wide transition">
@@ -118,54 +112,89 @@ export default function LandingPage({ onLoginSuccess }: LandingPageProps) {
       </header>
 
       {/* Main Container */}
-      <main className="relative z-10 max-w-7xl mx-auto w-full px-6 py-12 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center flex-grow">
+      <main className="relative z-10 max-w-7xl mx-auto w-full px-6 py-10 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center flex-grow">
         
         {/* Hero Copy (Left side) */}
-        <div className="lg:col-span-7 space-y-8 text-center lg:text-left">
+        <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs font-semibold">
-            <Sparkles size={14} className="animate-pulse" />
-            Next-Generation AI Intelligence Engine
+            <Sparkles size={14} className="animate-pulse text-indigo-400" />
+            Next-Generation Multimodal AI & Social Hub
           </div>
 
-          <h1 className="text-5xl md:text-6xl font-black tracking-tight leading-tight">
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-black tracking-tight leading-tight">
             PANEZAI AI
-            <span className="block mt-2 text-3xl md:text-4xl font-semibold bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent italic font-serif">
+            <span className="block mt-2 text-2xl md:text-3xl lg:text-4xl font-semibold bg-gradient-to-r from-indigo-400 via-purple-300 to-pink-400 bg-clip-text text-transparent italic font-serif">
               "Your AI. Your Ideas. Your Future."
             </span>
           </h1>
 
-          <p className="text-base md:text-lg text-slate-300 max-w-xl mx-auto lg:mx-0 font-light leading-relaxed">
-            Think, learn, create, code, and explore with PANEZAI AI. A unified, beautiful environment containing advanced analytical tools, coding playgrounds, file intelligence, native voice assistants, and stunning image generators.
+          <p className="text-sm md:text-base text-slate-300 max-w-xl mx-auto lg:mx-0 font-light leading-relaxed">
+            Multimodal AI intelligence with advanced chat, Veo 3 video, Lyria music, Live voice assistant, and a brand-new <strong>Snapchat-style social messaging system</strong> with disappearing snaps, stories, live camera filters, and voice/video calling.
           </p>
+
+          {/* Official Visual Graphic Feature from User's Prompt */}
+          <div className="relative group max-w-lg mx-auto lg:mx-0 my-4 rounded-2xl overflow-hidden border border-purple-500/30 bg-slate-900/60 shadow-2xl shadow-purple-900/40">
+            <div className="absolute -inset-1 bg-gradient-to-r from-indigo-500 via-purple-600 to-pink-500 rounded-2xl blur opacity-30 group-hover:opacity-60 transition duration-500" />
+            <div className="relative flex flex-col sm:flex-row items-center gap-4 p-3 bg-slate-950/80 rounded-2xl backdrop-blur-xl">
+              <div className="relative w-full sm:w-44 h-44 shrink-0 rounded-xl overflow-hidden border border-white/10 shadow-lg">
+                <img 
+                  src="/panezai-hero.png" 
+                  alt="PANEZAI AI - Next-Generation AI Assistant created by Atif Panezai" 
+                  className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                />
+                <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-black/70 backdrop-blur-md text-[9px] font-bold text-purple-300 border border-purple-500/40">
+                  Official Visual
+                </span>
+              </div>
+              <div className="text-left space-y-1.5 p-1 flex-1">
+                <div className="text-xs font-bold text-white flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
+                  PANEZAI AI — Official Platform
+                </div>
+                <p className="text-[11px] text-slate-300 leading-snug">
+                  Created by <strong>ATIF PANEZAI FROM KHANOZAI</strong>. Next-generation multimodal AI with live social chats, stories, and intelligent tools.
+                </p>
+                <div className="flex flex-wrap gap-1 pt-1">
+                  <span className="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 text-[10px] font-medium border border-indigo-500/30">Snapchat-Style Social</span>
+                  <span className="px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 text-[10px] font-medium border border-purple-500/30">Live Voice Call</span>
+                  <span className="px-2 py-0.5 rounded bg-pink-500/20 text-pink-300 text-[10px] font-medium border border-pink-500/30">Rs. 100 Recharge</span>
+                </div>
+              </div>
+            </div>
+          </div>
 
           <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
             <a 
               href="#auth-section" 
-              className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-sm font-semibold tracking-wide flex items-center justify-center gap-2 shadow-lg shadow-indigo-600/35 transition duration-300"
+              className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-500 hover:to-pink-500 text-sm font-semibold tracking-wide flex items-center justify-center gap-2 shadow-lg shadow-indigo-600/35 transition duration-300"
             >
-              Start Chatting <ArrowRight size={16} />
+              Start Experience <ArrowRight size={16} />
             </a>
             <a 
               href="#features" 
               className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-white/20 text-sm font-semibold tracking-wide flex items-center justify-center transition"
             >
-              Explore Features
+              Explore Capabilities
             </a>
           </div>
 
           {/* Quick Metrics display */}
-          <div className="grid grid-cols-3 gap-6 pt-8 border-t border-white/5 max-w-md mx-auto lg:mx-0">
+          <div className="grid grid-cols-4 gap-4 pt-4 border-t border-white/5 max-w-lg mx-auto lg:mx-0">
             <div>
-              <div className="text-2xl font-bold text-white">9+</div>
-              <div className="text-[10px] text-slate-400 uppercase tracking-widest">Languages</div>
+              <div className="text-xl font-bold text-white">Snap Chat</div>
+              <div className="text-[10px] text-slate-400 uppercase tracking-widest">Stories & Calls</div>
             </div>
             <div>
-              <div className="text-2xl font-bold text-white">5</div>
-              <div className="text-[10px] text-slate-400 uppercase tracking-widest">AI Modes</div>
+              <div className="text-xl font-bold text-white">Live Voice</div>
+              <div className="text-[10px] text-slate-400 uppercase tracking-widest">Gemini 3.8</div>
             </div>
             <div>
-              <div className="text-2xl font-bold text-white">20+</div>
-              <div className="text-[10px] text-slate-400 uppercase tracking-widest">Dedicated Tools</div>
+              <div className="text-xl font-bold text-white">Veo 3</div>
+              <div className="text-[10px] text-slate-400 uppercase tracking-widest">AI Video</div>
+            </div>
+            <div>
+              <div className="text-xl font-bold text-white">Rs. 100</div>
+              <div className="text-[10px] text-slate-400 uppercase tracking-widest">Easypaisa / Jazz</div>
             </div>
           </div>
         </div>
@@ -403,6 +432,55 @@ export default function LandingPage({ onLoginSuccess }: LandingPageProps) {
               <h3 className="text-sm font-bold text-white mb-2">Web Grounded Search</h3>
               <p className="text-xs text-slate-400 leading-relaxed">
                 Activate real-time Google Search integration to discover current online trends, complete with detailed sources and references.
+              </p>
+            </div>
+          </div>
+
+          {/* Card 7: Snapchat-Style Social Chat */}
+          {/* Card 7: Social Chat with Stylish Logo */}
+          <div className="p-6 rounded-2xl bg-gradient-to-br from-purple-900/30 via-slate-900/40 to-pink-900/20 border border-purple-500/30 hover:border-purple-400/50 hover:bg-white/10 transition duration-300 flex gap-4">
+            <div className="shrink-0">
+              <PanezaiChatLogo size="sm" variant="icon" />
+            </div>
+            <div>
+              <div className="flex items-center gap-2 mb-1">
+                <h3 className="text-sm font-bold text-white">PANEZAI Social Chat & Snaps</h3>
+                <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-purple-500 text-white uppercase tracking-wider">New</span>
+              </div>
+              <p className="text-xs text-slate-400 leading-relaxed">
+                Disappearing snaps, 24h stories, live in-app camera with glowing filters, direct & group chats, voice notes, emoji reactions, screenshot alerts, and voice/video calling!
+              </p>
+            </div>
+          </div>
+
+          {/* Card 8: Audio Transcription (gemini-3.5-transcribe) */}
+          <div className="p-6 rounded-2xl bg-gradient-to-br from-indigo-900/30 via-slate-900/40 to-purple-900/20 border border-indigo-500/30 hover:border-indigo-400/50 hover:bg-white/10 transition duration-300 flex gap-4">
+            <div className="w-12 h-12 rounded-xl bg-indigo-500/20 border border-indigo-500/30 flex items-center justify-center shrink-0 text-indigo-300">
+              <AudioLines size={22} className="text-indigo-400" />
+            </div>
+            <div>
+              <div className="flex items-center gap-2 mb-1">
+                <h3 className="text-sm font-bold text-white">Audio Transcription Studio</h3>
+                <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-indigo-500 text-white uppercase tracking-wider">gemini-3.5-transcribe</span>
+              </div>
+              <p className="text-xs text-slate-400 leading-relaxed">
+                Input live voice via microphone with animated audio waveforms or upload audio files to convert speech into high-accuracy structured text and summaries.
+              </p>
+            </div>
+          </div>
+
+          {/* Card 9: Rs. 100 Instant Recharge */}
+          <div className="p-6 rounded-2xl bg-gradient-to-br from-emerald-900/30 via-slate-900/40 to-teal-900/20 border border-emerald-500/30 hover:border-emerald-400/50 hover:bg-white/10 transition duration-300 flex gap-4">
+            <div className="w-12 h-12 rounded-xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center shrink-0 text-emerald-300">
+              <span className="text-xl">💳</span>
+            </div>
+            <div>
+              <div className="flex items-center gap-2 mb-1">
+                <h3 className="text-sm font-bold text-white">Rs. 100 Fast Recharge</h3>
+                <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-emerald-600 text-white uppercase tracking-wider">Instant</span>
+              </div>
+              <p className="text-xs text-slate-400 leading-relaxed">
+                Easypaisa, JazzCash, SadaPay, NayaPay & Raast integration settling directly to verified merchant account of <strong>ATIF PANEZAI FROM KHANOZAI</strong>.
               </p>
             </div>
           </div>

@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import { Conversation, Message, AIMode, FileMetadata } from '../types';
 import MarkdownRenderer from './MarkdownRenderer';
+import PanezaiLogo from './PanezaiLogo';
 
 interface AIChatProps {
   conversation: Conversation | null;
@@ -393,21 +394,47 @@ export default function AIChat({
         
         {/* State A: EMPTY CHAT / WELCOME VIEW */}
         {(!conversation || conversation.messages.length === 0) ? (
-          <div className="max-w-3xl mx-auto py-12 md:py-16 space-y-12">
+          <div className="max-w-3xl mx-auto py-10 md:py-14 space-y-10">
             
-            {/* Branding Intro */}
-            <div className="text-center space-y-4">
-              <div className="inline-flex w-16 h-16 rounded-2xl bg-gradient-to-tr from-indigo-600 via-purple-600 to-pink-600 items-center justify-center shadow-2xl shadow-indigo-500/20 mb-2">
-                <span className="font-black text-white tracking-tighter text-3xl">PA</span>
+            {/* Branding Intro with Professional Logo & Official Image Graphic */}
+            <div className="text-center space-y-5">
+              
+              <div className="flex justify-center">
+                <PanezaiLogo size="lg" />
               </div>
+
+              {/* Official Hero Image Card */}
+              <div className="relative group max-w-sm mx-auto rounded-3xl overflow-hidden border border-purple-500/30 bg-slate-900/60 shadow-2xl shadow-purple-900/40 p-2">
+                <div className="relative w-full h-48 rounded-2xl overflow-hidden border border-white/10 shadow-lg">
+                  <img
+                    src="/panezai-hero.png"
+                    alt="PANEZAI AI - Next-Generation AI Assistant created by Atif Panezai"
+                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-80" />
+                  <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-black/70 backdrop-blur-md text-[9px] font-extrabold text-purple-300 border border-purple-500/40">
+                    Official Visual
+                  </span>
+                  <div className="absolute bottom-2.5 left-3 right-3 text-left">
+                    <div className="text-xs font-black text-white flex items-center gap-1.5">
+                      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
+                      PANEZAI AI NEXT-GEN ASSISTANT
+                    </div>
+                    <div className="text-[10px] text-purple-200 font-semibold">
+                      Created by ATIF PANEZAI FROM KHANOZAI
+                    </div>
+                  </div>
+                </div>
+              </div>
+
               <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-                What can I help you with?
+                What can I help you with today?
               </h1>
               <p className="text-xs md:text-sm text-slate-500 dark:text-slate-400 font-medium">
                 "Think. Create. Learn. With PANEZAI."
               </p>
               <div className="text-[10px] sm:text-xs text-slate-400 dark:text-slate-500 font-medium tracking-wide">
-                Created with excellence by <span className="text-indigo-600 dark:text-indigo-400 font-bold">ATIF PANEZAI FROM KHANOZAI</span>
+                Engineered with excellence by <span className="text-indigo-600 dark:text-indigo-400 font-bold">ATIF PANEZAI FROM KHANOZAI</span>
               </div>
             </div>
 
@@ -472,10 +499,10 @@ export default function AIChat({
                 className={`flex gap-4 ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
               >
                 
-                {/* Model Avatar */}
+                {/* Model Avatar with Professional Logo */}
                 {msg.role === 'model' && (
-                  <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-indigo-600 via-purple-600 to-pink-600 flex items-center justify-center text-white font-extrabold text-[10px] tracking-tighter shrink-0 shadow-lg">
-                    PA
+                  <div className="shrink-0 pt-0.5">
+                    <PanezaiLogo size="xs" variant="icon" />
                   </div>
                 )}
 
