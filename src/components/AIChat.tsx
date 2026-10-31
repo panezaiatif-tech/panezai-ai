@@ -2,7 +2,8 @@ import React, { useState, useRef, useEffect } from 'react';
 import { 
   Sparkles, Send, Paperclip, Mic, Globe, Search, ArrowRight, Copy, RotateCcw, 
   ThumbsUp, ThumbsDown, Share2, Edit2, Play, Square, Brain, Code, PenTool, 
-  Trash2, X, Check, FileText, ImageIcon, File, CornerDownRight, Volume2, AlertCircle 
+  Trash2, X, Check, FileText, ImageIcon, File, CornerDownRight, Volume2, AlertCircle,
+  Download, FileDown, Printer
 } from 'lucide-react';
 import { Conversation, Message, AIMode, FileMetadata } from '../types';
 import MarkdownRenderer from './MarkdownRenderer';
@@ -47,6 +48,8 @@ export default function AIChat({
   const [editText, setEditText] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [showDownloadMenu, setShowDownloadMenu] = useState(false);
+  const downloadMenuRef = useRef<HTMLDivElement | null>(null);
 
   // Voice Assistant states
   const [isRecording, setIsRecording] = useState(false);
@@ -71,6 +74,21 @@ export default function AIChat({
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [conversation?.messages, conversation?.messages.length]);
+
+  // Handle closing export dropdown on click outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (downloadMenuRef.current && !downloadMenuRef.current.contains(event.target as Node)) {
+        setShowDownloadMenu(false);
+      }
+    };
+    if (showDownloadMenu) {
+      document.addEventListener('mousedown', handleClickOutside);
+    }
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [showDownloadMenu]);
 
   const showToast = (msg: string) => {
     setToastMessage(msg);
@@ -270,7 +288,16 @@ export default function AIChat({
         throw new Error(data.error || 'TTS audio synthesis failed.');
       }
     } catch (err) {
-      showToast('Voice playback failed.');
+      if (window.speechSynthesis) {
+        const cleanText = textToSpeak.replace(/[*_#`]/g, '').slice(0, 300);
+        const utterance = new SpeechSynthesisUtterance(cleanText);
+        setIsSpeaking(messageId);
+        utterance.onend = () => setIsSpeaking(null);
+        utterance.onerror = () => setIsSpeaking(null);
+        window.speechSynthesis.speak(utterance);
+      } else {
+        showToast('Voice playback unavailable on this device.');
+      }
     } finally {
       setTtsLoading(false);
     }
@@ -339,13 +366,233 @@ export default function AIChat({
     setEditingMessageId(null);
   };
 
+  // Generate complete Markdown text of active conversation
+  const generateMarkdownContent = (): string => {
+    if (!conversation || conversation.messages.length === 0) {
+      return '# PANEZAI AI — Conversation\n\nNo messages in this chat.';
+    }
+
+    const exportDate = new Date().toLocaleString();
+    const title = conversation.title || 'Untitled Conversation';
+    const mode = conversation.mode || 'general';
+
+    let md = `---
+title: "${title.replace(/"/g, '\\"')}"
+platform: "PANEZAI AI"
+creator: "ATIF PANEZAI FROM KHANOZAI"
+mode: "${mode}"
+exported_at: "${exportDate}"
+message_count: ${conversation.messages.length}
+---\n\n`;
+
+    md += `# 🌍 ${title}\n\n`;
+    md += `> **Platform:** PANEZAI AI — Advanced Multimodal AI Platform  \n`;
+    md += `> **Created by:** ATIF PANEZAI FROM KHANOZAI  \n`;
+    md += `> **Mode:** \`${mode.toUpperCase()}\` | **Export Date:** ${exportDate}  \n\n`;
+    md += `---\n\n`;
+
+    conversation.messages.forEach((msg) => {
+      const roleName = msg.role === 'user' ? '👤 User' : '🤖 PANEZAI AI';
+      const timeStr = msg.timestamp ? new Date(msg.timestamp).toLocaleTimeString() : '';
+      
+      md += `### ${roleName} ${timeStr ? `*(${timeStr})*` : ''}\n\n`;
+      if (msg.imageUrl) {
+        md += `![Visual Asset](${msg.imageUrl})\n\n`;
+      }
+      md += `${msg.content}\n\n`;
+      md += `---\n\n`;
+    });
+
+    md += `\n*Archived from PANEZAI AI • Think. Create. Learn. With PANEZAI.*\n`;
+    return md;
+  };
+
+  // Export as .md file
+  const handleExportMarkdown = () => {
+    if (!conversation || conversation.messages.length === 0) {
+      showToast('Cannot export an empty conversation.');
+      setShowDownloadMenu(false);
+      return;
+    }
+
+    try {
+      const mdContent = generateMarkdownContent();
+      const blob = new Blob([mdContent], { type: 'text/markdown;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const safeTitle = (conversation.title || 'panezai_chat').replace(/[^a-z0-9_-]/gi, '_').toLowerCase();
+      const filename = `${safeTitle}_${Date.now()}.md`;
+
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      showToast(`Exported "${filename}" successfully!`);
+    } catch (e) {
+      console.error(e);
+      showToast('Failed to export Markdown file.');
+    } finally {
+      setShowDownloadMenu(false);
+    }
+  };
+
+  // Export as PDF / Print window
+  const handleExportPDF = () => {
+    if (!conversation || conversation.messages.length === 0) {
+      showToast('Cannot export an empty conversation.');
+      setShowDownloadMenu(false);
+      return;
+    }
+
+    try {
+      const title = conversation.title || 'PANEZAI AI Conversation';
+      const printWindow = window.open('', '_blank');
+      if (!printWindow) {
+        showToast('Pop-up blocked. Please enable pop-ups to print or save PDF.');
+        setShowDownloadMenu(false);
+        return;
+      }
+
+      const messagesHtml = conversation.messages.map(m => {
+        const isUser = m.role === 'user';
+        const timeStr = m.timestamp ? new Date(m.timestamp).toLocaleTimeString() : '';
+        const escapedContent = m.content
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/\n/g, '<br/>');
+
+        return `
+          <div style="margin-bottom: 18px; padding: 14px 18px; border-radius: 12px; background: ${isUser ? '#f8fafc' : '#faf5ff'}; border: 1px solid ${isUser ? '#e2e8f0' : '#e9d5ff'};">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 12px; font-weight: bold; color: ${isUser ? '#334155' : '#7e22ce'};">
+              <span>${isUser ? '👤 User' : '🤖 PANEZAI AI'}</span>
+              <span style="font-size: 11px; font-weight: normal; color: #64748b;">${timeStr}</span>
+            </div>
+            ${m.imageUrl ? `<div style="margin-bottom: 10px;"><img src="${m.imageUrl}" style="max-width: 100%; border-radius: 8px; max-height: 320px;" /></div>` : ''}
+            <div style="font-size: 13.5px; line-height: 1.6; color: #0f172a; white-space: pre-wrap; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">${escapedContent}</div>
+          </div>
+        `;
+      }).join('');
+
+      printWindow.document.write(`
+        <!DOCTYPE html>
+        <html>
+          <head>
+            <title>${title} — PANEZAI AI</title>
+            <style>
+              @media print {
+                body { padding: 0; background: #fff; }
+                .no-print { display: none !important; }
+              }
+              body {
+                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+                margin: 0;
+                padding: 32px;
+                color: #0f172a;
+                background: #ffffff;
+              }
+              .header {
+                border-bottom: 2px solid #a855f7;
+                padding-bottom: 16px;
+                margin-bottom: 24px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+              }
+              .title {
+                font-size: 22px;
+                font-weight: 800;
+                color: #581c87;
+                margin: 0 0 4px 0;
+              }
+              .subtitle {
+                font-size: 12px;
+                color: #64748b;
+                margin: 0;
+              }
+              .badge {
+                background: #f3e8ff;
+                color: #7e22ce;
+                padding: 4px 10px;
+                border-radius: 9999px;
+                font-size: 11px;
+                font-weight: bold;
+                border: 1px solid #d8b4fe;
+              }
+              .footer {
+                margin-top: 32px;
+                padding-top: 16px;
+                border-top: 1px solid #e2e8f0;
+                font-size: 11px;
+                color: #94a3b8;
+                text-align: center;
+              }
+              .print-btn {
+                background: linear-gradient(135deg, #7e22ce, #9333ea);
+                color: white;
+                border: none;
+                padding: 8px 18px;
+                border-radius: 8px;
+                font-weight: bold;
+                cursor: pointer;
+                font-size: 13px;
+                box-shadow: 0 4px 12px rgba(147, 51, 234, 0.25);
+              }
+            </style>
+          </head>
+          <body>
+            <div class="no-print" style="margin-bottom: 20px; display: flex; justify-content: flex-end;">
+              <button class="print-btn" onclick="window.print()">🖨️ Print / Save as PDF</button>
+            </div>
+            <div class="header">
+              <div>
+                <h1 class="title">🌍 PANEZAI AI — ${title}</h1>
+                <p class="subtitle">Platform Created by <strong>ATIF PANEZAI FROM KHANOZAI</strong> • Mode: ${conversation.mode.toUpperCase()}</p>
+              </div>
+              <div class="badge">Exported: ${new Date().toLocaleDateString()}</div>
+            </div>
+            <div class="messages">
+              ${messagesHtml}
+            </div>
+            <div class="footer">
+              Archived from PANEZAI AI • Advanced Interactive 3D Science & Voice Intelligence • ${new Date().toLocaleString()}
+            </div>
+          </body>
+        </html>
+      `);
+
+      printWindow.document.close();
+      showToast('Print dialog prepared. Click "Save as PDF" to download.');
+    } catch (e) {
+      console.error(e);
+      showToast('Failed to generate printable PDF view.');
+    } finally {
+      setShowDownloadMenu(false);
+    }
+  };
+
+  // Copy full transcript to clipboard
+  const handleCopyTranscript = () => {
+    if (!conversation || conversation.messages.length === 0) {
+      showToast('No messages to copy.');
+      setShowDownloadMenu(false);
+      return;
+    }
+    const md = generateMarkdownContent();
+    copyToClipboard(md);
+    setShowDownloadMenu(false);
+  };
+
   return (
     <div className="flex-grow flex flex-col min-w-0 bg-slate-50 dark:bg-slate-950 transition-colors duration-300 relative h-full">
       
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="absolute top-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold shadow-2xl flex items-center gap-2 border border-white/10 animate-bounce">
-          <Sparkles size={14} className="text-indigo-400" />
+        <div className="absolute top-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold shadow-2xl flex items-center gap-2 border border-purple-500/30 animate-bounce">
+          <Sparkles size={14} className="text-purple-400" />
           {toastMessage}
         </div>
       )}
@@ -359,30 +606,86 @@ export default function AIChat({
           </span>
         </div>
 
-        {/* Action icons */}
-        <div className="flex items-center gap-3">
+        {/* Action icons & Download Chat */}
+        <div className="flex items-center gap-2.5">
           {/* Grounded Web Search toggle */}
           {conversation && (
             <button 
               onClick={() => onUpdateWebSearch(!conversation.webSearchEnabled)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all duration-150 flex items-center gap-2 ${
+              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all duration-150 flex items-center gap-2 ${
                 conversation.webSearchEnabled 
-                  ? 'bg-gradient-to-r from-indigo-600 to-blue-600 text-white shadow shadow-indigo-600/20' 
-                  : 'bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800'
+                  ? 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-black shadow shadow-purple-900/30' 
+                  : 'bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800'
               }`}
               title="Ground chat with Google Search using gemini-3.5-flash"
             >
-              <Globe size={13} className={conversation.webSearchEnabled ? 'animate-pulse text-cyan-300' : ''} />
+              <Globe size={13} className={conversation.webSearchEnabled ? 'animate-pulse text-white' : ''} />
               <span className="hidden sm:inline">Google Search Grounding</span>
-              <span className={`text-[10px] px-1.5 py-0.2 rounded font-mono ${conversation.webSearchEnabled ? 'bg-white/20 text-white' : 'opacity-75'}`}>
+              <span className={`text-[10px] px-1.5 py-0.2 rounded font-mono ${conversation.webSearchEnabled ? 'bg-black/30 text-purple-200 font-bold' : 'opacity-75'}`}>
                 {conversation.webSearchEnabled ? 'gemini-3.5-flash' : 'OFF'}
               </span>
             </button>
           )}
 
+          {/* Download Chat Button & Dropdown */}
+          <div className="relative" ref={downloadMenuRef}>
+            <button
+              onClick={() => setShowDownloadMenu(!showDownloadMenu)}
+              className="px-3 py-1.5 rounded-xl bg-purple-600/15 hover:bg-purple-600/25 border border-purple-500/40 text-purple-300 dark:text-purple-200 text-xs font-bold transition-all duration-150 flex items-center gap-1.5 shadow-sm"
+              title="Download conversation history as Markdown or PDF"
+            >
+              <Download size={13} className="text-purple-400" />
+              <span>Download Chat</span>
+            </button>
+
+            {showDownloadMenu && (
+              <div className="absolute right-0 mt-2 w-64 rounded-2xl bg-white dark:bg-slate-900 border border-purple-500/30 shadow-2xl p-2 z-50 text-left backdrop-blur-xl animate-in fade-in zoom-in-95 duration-150">
+                <div className="px-3 py-2 border-b border-slate-200 dark:border-slate-800 text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider flex items-center justify-between">
+                  <span>Export Chat History</span>
+                  <span className="text-purple-500 font-semibold">{conversation?.messages.length || 0} msgs</span>
+                </div>
+                
+                <div className="py-1 space-y-1">
+                  <button
+                    onClick={handleExportMarkdown}
+                    className="w-full px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-800 dark:text-slate-200 hover:text-white hover:bg-purple-600 flex items-center gap-3 transition group"
+                  >
+                    <FileDown size={15} className="text-purple-500 group-hover:text-white shrink-0" />
+                    <div className="text-left">
+                      <div className="font-bold">Export as Markdown (.md)</div>
+                      <div className="text-[10px] text-slate-500 dark:text-slate-400 group-hover:text-purple-100">Formatted headings, roles & code</div>
+                    </div>
+                  </button>
+
+                  <button
+                    onClick={handleExportPDF}
+                    className="w-full px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-800 dark:text-slate-200 hover:text-white hover:bg-purple-600 flex items-center gap-3 transition group"
+                  >
+                    <Printer size={15} className="text-fuchsia-500 group-hover:text-white shrink-0" />
+                    <div className="text-left">
+                      <div className="font-bold">Print / Save as PDF</div>
+                      <div className="text-[10px] text-slate-500 dark:text-slate-400 group-hover:text-purple-100">Clean styled printable document</div>
+                    </div>
+                  </button>
+
+                  <button
+                    onClick={handleCopyTranscript}
+                    className="w-full px-3 py-2 rounded-xl text-xs font-semibold text-slate-800 dark:text-slate-200 hover:text-white hover:bg-purple-600 flex items-center gap-3 transition group"
+                  >
+                    <Copy size={15} className="text-indigo-500 group-hover:text-white shrink-0" />
+                    <div className="text-left">
+                      <div className="font-bold">Copy Full Transcript</div>
+                      <div className="text-[10px] text-slate-500 dark:text-slate-400 group-hover:text-purple-100">Copy to clipboard buffer</div>
+                    </div>
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+
           <button 
             onClick={() => onNewChat('general')}
-            className="px-3.5 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/30 text-indigo-600 dark:text-indigo-400 text-xs font-bold hover:bg-indigo-100/80 transition duration-150"
+            className="px-3.5 py-1.5 rounded-xl bg-purple-600/20 text-purple-300 border border-purple-500/40 text-xs font-bold hover:bg-purple-600/30 transition duration-150"
           >
             New Conversation
           </button>
@@ -861,7 +1164,7 @@ export default function AIChat({
             )}
 
             {/* Main Input Box wrapper */}
-            <div className="relative flex items-center rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-3 py-2 hover:border-slate-300 dark:hover:border-slate-700 focus-within:border-indigo-600 focus-within:ring-1 focus-within:ring-indigo-600 transition-all duration-200 shadow-sm">
+            <div className="relative flex items-center rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-3 py-2 hover:border-purple-500/40 focus-within:border-purple-500 focus-within:ring-1 focus-within:ring-purple-500/40 transition-all duration-200 shadow-sm">
               
               {/* Attachment trigger */}
               <button 
@@ -895,9 +1198,9 @@ export default function AIChat({
                 <button 
                   onClick={handleSend}
                   disabled={!inputText.trim() && !attachedFile}
-                  className="p-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg transition flex items-center justify-center shadow shadow-indigo-600/30 disabled:opacity-50 disabled:shadow-none"
+                  className="p-2 bg-gradient-to-r from-purple-600 via-fuchsia-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white rounded-xl transition flex items-center justify-center shadow-md shadow-purple-900/40 disabled:opacity-50 disabled:shadow-none"
                 >
-                  <Send size={14} />
+                  <Send size={14} className="stroke-[2.5]" />
                 </button>
               </div>
             </div>

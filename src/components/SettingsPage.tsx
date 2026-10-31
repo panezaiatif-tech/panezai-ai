@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
-import { Settings, Save, User, Globe, Moon, Volume2, Bell, Sparkles } from 'lucide-react';
+import { Settings, Save, User, Globe, Moon, Volume2, Bell, Sparkles, Check, Play, Music, Mic } from 'lucide-react';
 import { UserProfile } from '../types';
+import { VoiceId, PANEZAI_VOICES } from '../types/voices';
+import VoiceSelectorModal from './Voice/VoiceSelectorModal';
 
 interface SettingsPageProps {
   user: UserProfile | null;
@@ -17,6 +19,7 @@ export default function SettingsPage({ user, onUpdateSettings }: SettingsPagePro
   const [theme, setTheme] = useState(user.theme);
   const [voice, setVoice] = useState(user.voice);
   const [notifications, setNotifications] = useState(user.notifications);
+  const [isVoiceModalOpen, setIsVoiceModalOpen] = useState(false);
   const [saving, setSaving] = useState(false);
   const [success, setSuccess] = useState(false);
 
@@ -185,18 +188,39 @@ export default function SettingsPage({ user, onUpdateSettings }: SettingsPagePro
             </div>
 
             <div>
-              <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1.5">Voice Synthesis Actor</label>
+              <div className="flex items-center justify-between mb-1.5">
+                <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest">AI Voice Personality (9 Available)</label>
+                <button
+                  type="button"
+                  onClick={() => setIsVoiceModalOpen(true)}
+                  className="text-[10px] font-bold text-purple-400 hover:text-purple-300 flex items-center gap-1 transition"
+                >
+                  <Sparkles size={11} /> Audition & Change
+                </button>
+              </div>
               <select 
                 value={voice}
                 onChange={e => setVoice(e.target.value as any)}
-                className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl p-2.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-indigo-600"
+                className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl p-2.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-indigo-600 font-medium"
               >
-                <option value="Zephyr">Zephyr (Warm & Resonant)</option>
-                <option value="Kore">Kore (Clear & Eloquent)</option>
-                <option value="Puck">Puck (Cheerful & Energetic)</option>
-                <option value="Charon">Charon (Professional & Deep)</option>
-                <option value="Fenrir">Fenrir (Futuristic Synth Actor)</option>
+                {PANEZAI_VOICES.map(v => (
+                  <option key={v.id} value={v.id}>
+                    {v.avatar} {v.name} ({v.gender} • {v.tone})
+                  </option>
+                ))}
               </select>
+              <div className="mt-2 flex items-center justify-between">
+                <span className="text-[10px] text-slate-400">
+                  {PANEZAI_VOICES.find(v => v.id === voice)?.description || "Natural speech synthesis with lifelike emotional inflection."}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setIsVoiceModalOpen(true)}
+                  className="px-2.5 py-1 rounded-lg bg-purple-950/60 hover:bg-purple-900/80 border border-purple-500/30 text-purple-300 text-[10px] font-bold flex items-center gap-1 transition shrink-0 ml-2"
+                >
+                  <Volume2 size={11} /> Preview Audio
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -234,6 +258,14 @@ export default function SettingsPage({ user, onUpdateSettings }: SettingsPagePro
         </div>
 
       </form>
+
+      {/* 9 Voice Selector & Audition Modal */}
+      <VoiceSelectorModal
+        isOpen={isVoiceModalOpen}
+        onClose={() => setIsVoiceModalOpen(false)}
+        selectedVoiceId={(voice as VoiceId) || 'adult_woman'}
+        onSelectVoice={(newVoiceId) => setVoice(newVoiceId)}
+      />
     </div>
   );
 }

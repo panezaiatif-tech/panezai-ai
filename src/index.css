@@ -1,53 +1,89 @@
 @import "tailwindcss";
 
 @layer base {
+  :root {
+    --theme-color: #eab308;
+    --theme-color-hover: #facc15;
+    --theme-color-dark: #ca8a04;
+    --theme-glow: rgba(234, 179, 8, 0.3);
+  }
+
   body {
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   }
 }
 
-/* Custom animated gradient backgrounds */
+/* Custom animated gradient backgrounds in Solar Yellow Theme */
 @keyframes pulseGlow {
   0%, 100% {
     transform: scale(1);
-    opacity: 0.5;
+    opacity: 0.55;
   }
   50% {
-    transform: scale(1.15);
-    opacity: 0.8;
+    transform: scale(1.18);
+    opacity: 0.85;
   }
 }
 
 .ai-glow-1 {
-  background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
-  animation: pulseGlow 12s infinite alternate ease-in-out;
+  background: radial-gradient(circle, rgba(234, 179, 8, 0.22) 0%, rgba(202, 138, 4, 0.08) 45%, transparent 70%);
+  animation: pulseGlow 10s infinite alternate ease-in-out;
 }
 
 .ai-glow-2 {
-  background: radial-gradient(circle, rgba(168, 85, 247, 0.12) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(250, 204, 21, 0.18) 0%, rgba(245, 158, 11, 0.06) 50%, transparent 70%);
   animation: pulseGlow 8s infinite alternate-reverse ease-in-out;
 }
 
+.ai-glow-yellow {
+  box-shadow: 0 0 25px rgba(234, 179, 8, 0.25), inset 0 0 15px rgba(250, 204, 21, 0.1);
+}
+
+.ai-glow-yellow-lg {
+  box-shadow: 0 0 45px rgba(234, 179, 8, 0.35);
+}
+
 .ai-gradient-text {
-  background: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+  background: linear-gradient(135deg, #fef08a 0%, #facc15 35%, #eab308 70%, #f59e0b 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
+.ai-gradient-text-gold {
+  background: linear-gradient(135deg, #ffffff 0%, #fef08a 30%, #eab308 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Solar Yellow Button & Badges */
+.btn-yellow-primary {
+  background: linear-gradient(135deg, #facc15 0%, #eab308 50%, #ca8a04 100%);
+  color: #0f172a;
+  font-weight: 800;
+  box-shadow: 0 4px 18px rgba(234, 179, 8, 0.3);
+  transition: all 0.2s ease;
+}
+
+.btn-yellow-primary:hover {
+  background: linear-gradient(135deg, #fef08a 0%, #facc15 50%, #eab308 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 24px rgba(234, 179, 8, 0.45);
+}
+
 /* Glassmorphism */
 .glass-panel-light {
-  background: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.75);
   backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.4);
+  border: 1px solid rgba(234, 179, 8, 0.25);
 }
 
 .glass-panel-dark {
-  background: rgba(15, 23, 42, 0.6);
+  background: rgba(15, 23, 42, 0.7);
   backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(234, 179, 8, 0.15);
 }
 
-/* Webkit scrollbar customization */
+/* Webkit scrollbar customization with yellow accent */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -58,15 +94,14 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(156, 163, 175, 0.25);
+  background: rgba(234, 179, 8, 0.3);
   border-radius: 9999px;
 }
 
 .dark ::-webkit-scrollbar-thumb {
-  background: rgba(156, 163, 175, 0.15);
+  background: rgba(234, 179, 8, 0.25);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(156, 163, 175, 0.45);
+  background: rgba(234, 179, 8, 0.6);
 }
-

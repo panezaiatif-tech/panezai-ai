@@ -40,6 +40,8 @@ export interface Conversation {
   timestamp: string;
 }
 
+import { VoiceId } from './types/voices';
+
 export interface UserProfile {
   name: string;
   email: string;
@@ -47,7 +49,7 @@ export interface UserProfile {
   responseStyle: 'professional' | 'friendly' | 'concise' | 'detailed' | 'teacher' | 'creative';
   language: string;
   theme: 'light' | 'dark' | 'system';
-  voice: 'Kore' | 'Puck' | 'Charon' | 'Fenrir' | 'Zephyr';
+  voice: VoiceId | string;
   notifications: boolean;
 }
 

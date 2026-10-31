@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import { Sparkles, ArrowRight, Brain, Code, PenTool, Search, MessageSquare, Mic, FileText, Image, Shield, Users, Mail, Lock, Globe, AudioLines } from 'lucide-react';
+import { Sparkles, ArrowRight, Brain, Code, PenTool, Search, MessageSquare, Mic, FileText, Image, Shield, Users, Mail, Lock, Globe, AudioLines, GraduationCap } from 'lucide-react';
 import { motion } from 'motion/react';
 import PanezaiLogo from './PanezaiLogo';
-import PanezaiChatLogo from './SocialChat/PanezaiChatLogo';
+import CreatorBadge from './CreatorBadge';
 
 interface LandingPageProps {
   onLoginSuccess: (token: string, user: any) => void;
@@ -116,25 +116,25 @@ export default function LandingPage({ onLoginSuccess }: LandingPageProps) {
         
         {/* Hero Copy (Left side) */}
         <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs font-semibold">
-            <Sparkles size={14} className="animate-pulse text-indigo-400" />
-            Next-Generation Multimodal AI & Social Hub
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-purple-600/15 border border-purple-500/35 text-purple-300 text-xs font-bold shadow-sm">
+            <Sparkles size={14} className="animate-pulse text-purple-400" />
+            Next-Generation Multimodal AI & 3D Interactive Science Lab
           </div>
 
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-black tracking-tight leading-tight">
             PANEZAI AI
-            <span className="block mt-2 text-2xl md:text-3xl lg:text-4xl font-semibold bg-gradient-to-r from-indigo-400 via-purple-300 to-pink-400 bg-clip-text text-transparent italic font-serif">
+            <span className="block mt-2 text-2xl md:text-3xl lg:text-4xl font-semibold bg-gradient-to-r from-purple-300 via-fuchsia-200 to-indigo-300 bg-clip-text text-transparent italic font-serif">
               "Your AI. Your Ideas. Your Future."
             </span>
           </h1>
 
           <p className="text-sm md:text-base text-slate-300 max-w-xl mx-auto lg:mx-0 font-light leading-relaxed">
-            Multimodal AI intelligence with advanced chat, Veo 3 video, Lyria music, Live voice assistant, and a brand-new <strong>Snapchat-style social messaging system</strong> with disappearing snaps, stories, live camera filters, and voice/video calling.
+            State-of-the-art multimodal AI featuring instant voice conversation, interactive 3D science simulations (Heart, Brain, Cells, DNA, Physics, Astronomy), Veo 3 video, Lyria music generation, and comprehensive MDCAT / ECAT test preparation.
           </p>
 
-          {/* Official Visual Graphic Feature from User's Prompt */}
-          <div className="relative group max-w-lg mx-auto lg:mx-0 my-4 rounded-2xl overflow-hidden border border-purple-500/30 bg-slate-900/60 shadow-2xl shadow-purple-900/40">
-            <div className="absolute -inset-1 bg-gradient-to-r from-indigo-500 via-purple-600 to-pink-500 rounded-2xl blur opacity-30 group-hover:opacity-60 transition duration-500" />
+          {/* Official Visual Graphic Feature */}
+          <div className="relative group max-w-lg mx-auto lg:mx-0 my-4 rounded-2xl overflow-hidden border border-purple-500/30 bg-slate-900/60 shadow-2xl shadow-purple-950/40">
+            <div className="absolute -inset-1 bg-gradient-to-r from-purple-600 via-fuchsia-600 to-indigo-600 rounded-2xl blur opacity-30 group-hover:opacity-60 transition duration-500" />
             <div className="relative flex flex-col sm:flex-row items-center gap-4 p-3 bg-slate-950/80 rounded-2xl backdrop-blur-xl">
               <div className="relative w-full sm:w-44 h-44 shrink-0 rounded-xl overflow-hidden border border-white/10 shadow-lg">
                 <img 
@@ -152,12 +152,12 @@ export default function LandingPage({ onLoginSuccess }: LandingPageProps) {
                   PANEZAI AI — Official Platform
                 </div>
                 <p className="text-[11px] text-slate-300 leading-snug">
-                  Created by <strong>ATIF PANEZAI FROM KHANOZAI</strong>. Next-generation multimodal AI with live social chats, stories, and intelligent tools.
+                  Created by <strong>ATIF PANEZAI FROM KHANOZAI</strong>. Next-generation multimodal AI with live voice, interactive 3D science labs, and creative engines.
                 </p>
                 <div className="flex flex-wrap gap-1 pt-1">
-                  <span className="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 text-[10px] font-medium border border-indigo-500/30">Snapchat-Style Social</span>
-                  <span className="px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 text-[10px] font-medium border border-purple-500/30">Live Voice Call</span>
-                  <span className="px-2 py-0.5 rounded bg-pink-500/20 text-pink-300 text-[10px] font-medium border border-pink-500/30">Rs. 100 Recharge</span>
+                  <span className="px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 text-[10px] font-medium border border-purple-500/30">3D Science Lab</span>
+                  <span className="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 text-[10px] font-medium border border-indigo-500/30">9-Voice Assistant</span>
+                  <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-medium border border-emerald-500/30">Rs. 100 Recharge</span>
                 </div>
               </div>
             </div>
@@ -166,13 +166,13 @@ export default function LandingPage({ onLoginSuccess }: LandingPageProps) {
           <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
             <a 
               href="#auth-section" 
-              className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-500 hover:to-pink-500 text-sm font-semibold tracking-wide flex items-center justify-center gap-2 shadow-lg shadow-indigo-600/35 transition duration-300"
+              className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-purple-600 via-fuchsia-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-black text-sm tracking-wide flex items-center justify-center gap-2 shadow-lg shadow-purple-900/40 transition duration-300"
             >
-              Start Experience <ArrowRight size={16} />
+              Start Experience <ArrowRight size={16} className="stroke-[3]" />
             </a>
             <a 
               href="#features" 
-              className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-white/20 text-sm font-semibold tracking-wide flex items-center justify-center transition"
+              className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-white/5 border border-purple-500/30 hover:bg-purple-600/10 hover:border-purple-400 text-sm font-bold text-purple-200 tracking-wide flex items-center justify-center transition"
             >
               Explore Capabilities
             </a>
@@ -181,12 +181,12 @@ export default function LandingPage({ onLoginSuccess }: LandingPageProps) {
           {/* Quick Metrics display */}
           <div className="grid grid-cols-4 gap-4 pt-4 border-t border-white/5 max-w-lg mx-auto lg:mx-0">
             <div>
-              <div className="text-xl font-bold text-white">Snap Chat</div>
-              <div className="text-[10px] text-slate-400 uppercase tracking-widest">Stories & Calls</div>
+              <div className="text-xl font-bold text-white">3D Lab</div>
+              <div className="text-[10px] text-slate-400 uppercase tracking-widest">Science & Anatomy</div>
             </div>
             <div>
               <div className="text-xl font-bold text-white">Live Voice</div>
-              <div className="text-[10px] text-slate-400 uppercase tracking-widest">Gemini 3.8</div>
+              <div className="text-[10px] text-slate-400 uppercase tracking-widest">9 AI Voices</div>
             </div>
             <div>
               <div className="text-xl font-bold text-white">Veo 3</div>
@@ -436,19 +436,18 @@ export default function LandingPage({ onLoginSuccess }: LandingPageProps) {
             </div>
           </div>
 
-          {/* Card 7: Snapchat-Style Social Chat */}
-          {/* Card 7: Social Chat with Stylish Logo */}
-          <div className="p-6 rounded-2xl bg-gradient-to-br from-purple-900/30 via-slate-900/40 to-pink-900/20 border border-purple-500/30 hover:border-purple-400/50 hover:bg-white/10 transition duration-300 flex gap-4">
-            <div className="shrink-0">
-              <PanezaiChatLogo size="sm" variant="icon" />
+          {/* Card 7: 3D Interactive Science Lab */}
+          <div className="p-6 rounded-2xl bg-gradient-to-br from-purple-900/40 via-slate-900/40 to-indigo-900/30 border border-purple-500/40 hover:border-purple-400/60 hover:bg-white/10 transition duration-300 flex gap-4">
+            <div className="w-12 h-12 rounded-xl bg-purple-500/20 border border-purple-500/30 flex items-center justify-center shrink-0 text-purple-300">
+              <GraduationCap size={22} className="text-purple-400" />
             </div>
             <div>
               <div className="flex items-center gap-2 mb-1">
-                <h3 className="text-sm font-bold text-white">PANEZAI Social Chat & Snaps</h3>
-                <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-purple-500 text-white uppercase tracking-wider">New</span>
+                <h3 className="text-sm font-bold text-white">Interactive 3D Science Lab</h3>
+                <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-purple-600 text-white uppercase tracking-wider">3D Anatomy</span>
               </div>
               <p className="text-xs text-slate-400 leading-relaxed">
-                Disappearing snaps, 24h stories, live in-app camera with glowing filters, direct & group chats, voice notes, emoji reactions, screenshot alerts, and voice/video calling!
+                Realistic 3D human anatomy (Heart, Brain, Eye, Kidneys, Skeleton), Cell Biology (Mitosis, Meiosis, DNA), Physics, Astronomy, and Chemistry with 360° orbit, exploded views, cross-sections, and interactive quizzes.
               </p>
             </div>
           </div>
@@ -469,7 +468,23 @@ export default function LandingPage({ onLoginSuccess }: LandingPageProps) {
             </div>
           </div>
 
-          {/* Card 9: Rs. 100 Instant Recharge */}
+          {/* Card 9: 9-Voice AI Conversation Assistant */}
+          <div className="p-6 rounded-2xl bg-gradient-to-br from-purple-900/40 via-slate-900/40 to-indigo-900/30 border border-purple-500/40 hover:border-purple-400/60 hover:bg-white/10 transition duration-300 flex gap-4">
+            <div className="w-12 h-12 rounded-xl bg-purple-500/20 border border-purple-500/30 flex items-center justify-center shrink-0 text-purple-300">
+              <span className="text-xl">🎙️</span>
+            </div>
+            <div>
+              <div className="flex items-center gap-2 mb-1">
+                <h3 className="text-sm font-bold text-white">9 AI Voice Assistant</h3>
+                <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-purple-600 text-white uppercase tracking-wider">9 Personalities</span>
+              </div>
+              <p className="text-xs text-slate-400 leading-relaxed">
+                Audition & switch between 9 lifelike voices (young boy, teen, deep man, elderly, adult woman, etc.) with real-time continuous speech, animated AI orb, and voice commands.
+              </p>
+            </div>
+          </div>
+
+          {/* Card 10: Rs. 100 Instant Recharge */}
           <div className="p-6 rounded-2xl bg-gradient-to-br from-emerald-900/30 via-slate-900/40 to-teal-900/20 border border-emerald-500/30 hover:border-emerald-400/50 hover:bg-white/10 transition duration-300 flex gap-4">
             <div className="w-12 h-12 rounded-xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center shrink-0 text-emerald-300">
               <span className="text-xl">💳</span>
@@ -490,6 +505,9 @@ export default function LandingPage({ onLoginSuccess }: LandingPageProps) {
 
       {/* Footer */}
       <footer className="relative z-10 max-w-7xl mx-auto w-full px-6 py-8 border-t border-white/5 text-center text-slate-500 text-xs">
+        <div className="max-w-xl mx-auto mb-6 text-left">
+          <CreatorBadge variant="card" />
+        </div>
         <p>© 2026 PANEZAI AI. Designed with absolute precision. All rights reserved.</p>
         <p className="mt-2 text-[11px] font-bold text-indigo-400 tracking-wider uppercase">
           PANEZAI AI was created by ATIF PANEZAI FROM KHANOZAI.

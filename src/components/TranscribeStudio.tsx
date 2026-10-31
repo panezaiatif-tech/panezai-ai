@@ -307,9 +307,18 @@ export default function TranscribeStudio({ token, onSendToChat }: TranscribeStud
         setIsPlayingTTS(true);
         audio.play();
         audio.onended = () => setIsPlayingTTS(false);
+      } else {
+        throw new Error('TTS audio unavailable');
       }
     } catch (e) {
-      console.error(e);
+      if (window.speechSynthesis) {
+        const clean = transcription.slice(0, 400);
+        const utt = new SpeechSynthesisUtterance(clean);
+        setIsPlayingTTS(true);
+        utt.onend = () => setIsPlayingTTS(false);
+        utt.onerror = () => setIsPlayingTTS(false);
+        window.speechSynthesis.speak(utt);
+      }
     }
   };
 

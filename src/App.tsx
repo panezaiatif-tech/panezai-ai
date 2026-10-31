@@ -11,10 +11,18 @@ import VideoStudio from './components/VideoStudio';
 import MusicStudio from './components/MusicStudio';
 import TranscribeStudio from './components/TranscribeStudio';
 import LiveVoiceModal from './components/LiveVoiceModal';
-import SocialChatContainer from './components/SocialChat/SocialChatContainer';
 import RechargeModal from './components/RechargeModal';
 import PanezaiLogo from './components/PanezaiLogo';
-import PanezaiChatLogo from './components/SocialChat/PanezaiChatLogo';
+import HomeDashboard from './components/HomeDashboard';
+import VoiceStudio from './components/VoiceStudio';
+import WebResearchStudio from './components/WebResearchStudio';
+import StudyCenter from './components/StudyCenter';
+import CodingStudio from './components/CodingStudio';
+import TranslationStudio from './components/TranslationStudio';
+import EmergencyStudio from './components/EmergencyStudio';
+import HelpSupportStudio from './components/HelpSupportStudio';
+import CreatorBadge from './components/CreatorBadge';
+import { VoiceId } from './types/voices';
 import { Conversation, Message, AIMode, UserProfile, UsageStats, FileMetadata } from './types';
 
 export default function App() {
@@ -663,10 +671,10 @@ export default function App() {
 
             <button
               onClick={() => setIsLiveVoiceOpen(true)}
-              className="px-2.5 py-1 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-bold flex items-center gap-1 shadow-sm"
-              title="Start Gemini 3.8 Live voice conversation"
+              className="px-2.5 py-1 rounded-full bg-gradient-to-r from-purple-600 to-fuchsia-600 hover:from-purple-500 hover:to-fuchsia-500 text-white text-[11px] font-black flex items-center gap-1 shadow-sm shadow-purple-900/30"
+              title="Start Gemini Live Voice Assistant"
             >
-              <Mic size={12} /> Live
+              <Mic size={12} className="stroke-[2.5]" /> Live
             </button>
 
             <button 
@@ -685,32 +693,38 @@ export default function App() {
             
             <button 
               onClick={() => setActiveTab('home')}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${activeTab === 'home' ? 'bg-indigo-600 text-white shadow shadow-indigo-600/10' : 'text-slate-500 hover:text-slate-900 hover:dark:text-white'}`}
+              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${activeTab === 'home' ? 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-black shadow-md shadow-purple-900/40' : 'text-slate-500 hover:text-slate-900 hover:dark:text-white'}`}
             >
               <Home size={13} /> Home
             </button>
             
             <button 
               onClick={() => setActiveTab('chats')}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${activeTab === 'chats' ? 'bg-indigo-600 text-white shadow shadow-indigo-600/10' : 'text-slate-500 hover:text-slate-900 hover:dark:text-white'}`}
+              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${activeTab === 'chats' ? 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-black shadow-md shadow-purple-900/40' : 'text-slate-500 hover:text-slate-900 hover:dark:text-white'}`}
             >
               <MessageSquare size={13} /> AI Chat
             </button>
 
-            {/* Snapchat-Style Social Chat Tab with Stylish Chat Logo */}
             <button 
-              onClick={() => setActiveTab('social')}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-2 ${activeTab === 'social' ? 'bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow shadow-purple-600/20' : 'text-purple-400 hover:bg-purple-500/10 border border-purple-500/20'}`}
+              onClick={() => setActiveTab('voice-studio')}
+              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${activeTab === 'voice-studio' ? 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-black shadow-md shadow-purple-900/40' : 'text-purple-400 hover:bg-purple-600/10 border border-purple-500/30'}`}
             >
-              <PanezaiChatLogo size="xs" variant="icon" />
-              <span>Social Chat</span>
+              <Mic size={13} className="text-purple-400" />
+              <span>Voice Studio</span>
+            </button>
+
+            <button 
+              onClick={() => setActiveTab('study')}
+              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${activeTab === 'study' ? 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-black shadow-md shadow-purple-900/40' : 'text-slate-500 hover:text-purple-300'}`}
+            >
+              <GraduationCap size={13} /> 3D Study Lab
             </button>
 
             <button 
               onClick={() => setActiveTab('images')}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${activeTab === 'images' || activeTab === 'create' ? 'bg-indigo-600 text-white shadow shadow-indigo-600/10' : 'text-slate-500 hover:text-slate-900 hover:dark:text-white'}`}
+              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${activeTab === 'images' || activeTab === 'create' ? 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-black shadow-md shadow-purple-900/40' : 'text-slate-500 hover:text-slate-900 hover:dark:text-white'}`}
             >
-              <Sparkles size={13} className="text-indigo-400" /> Image Studio
+              <Sparkles size={13} className="text-purple-400" /> Image Studio
             </button>
 
             <button 
@@ -730,14 +744,14 @@ export default function App() {
             {/* Dedicated Audio Transcription Tab */}
             <button 
               onClick={() => setActiveTab('transcribe')}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${activeTab === 'transcribe' ? 'bg-purple-600 text-white shadow shadow-purple-600/20' : 'text-slate-500 hover:text-slate-900 hover:dark:text-white'}`}
+              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${activeTab === 'transcribe' ? 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-black shadow shadow-purple-900/30' : 'text-slate-500 hover:text-slate-900 hover:dark:text-white'}`}
             >
               <AudioLines size={13} className="text-purple-400" /> Transcribe
             </button>
 
             <button 
               onClick={() => setActiveTab('tools')}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${activeTab === 'tools' ? 'bg-indigo-600 text-white shadow shadow-indigo-600/10' : 'text-slate-500 hover:text-slate-900 hover:dark:text-white'}`}
+              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${activeTab === 'tools' ? 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-black shadow shadow-purple-900/30' : 'text-slate-500 hover:text-slate-900 hover:dark:text-white'}`}
             >
               <Briefcase size={13} /> AI Tools & Prep
             </button>
@@ -756,34 +770,35 @@ export default function App() {
             {/* Upgrade Button */}
             <button
               onClick={() => { setRechargeInitialTab('plans'); setIsRechargeModalOpen(true); }}
-              className="px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500/20 via-yellow-500/20 to-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 font-bold text-xs flex items-center gap-1.5 transition shadow-sm"
+              className="px-3 py-1.5 rounded-xl bg-purple-600/20 hover:bg-purple-600/35 border border-purple-500/50 text-purple-200 font-bold text-xs flex items-center gap-1.5 transition shadow-sm"
               title="Upgrade to PANEZAI AI Pro"
             >
-              <Sparkles size={12} className="text-yellow-400" />
+              <Sparkles size={12} className="text-purple-400" />
               <span>Upgrade</span>
             </button>
 
             {/* Live Voice Assistant Call CTA Button */}
             <button
               onClick={() => setIsLiveVoiceOpen(true)}
-              className="px-3 py-1.5 rounded-xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-500 hover:to-pink-500 text-white font-bold text-xs flex items-center gap-1.5 shadow-md shadow-indigo-600/20 transition-all hover:scale-105 active:scale-95"
+              className="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-purple-600 via-fuchsia-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-black text-xs flex items-center gap-1.5 shadow-md shadow-purple-900/40 transition-all hover:scale-105 active:scale-95"
             >
               <span className="flex h-2 w-2 rounded-full bg-emerald-400 animate-ping" />
-              <Mic size={13} />
+              <Mic size={13} className="text-white stroke-[2.5]" />
               <span>Live Voice</span>
             </button>
 
             <div className="flex items-center gap-1.5 pl-1 border-l border-slate-200 dark:border-slate-800">
+              <CreatorBadge variant="compact" className="hidden xl:inline-flex" />
               <button 
                 onClick={() => setActiveTab('profile')}
-                className={`p-2 rounded-xl border transition ${activeTab === 'profile' ? 'bg-slate-100 dark:bg-slate-800 border-indigo-500/20 text-indigo-600 dark:text-indigo-400' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-500 hover:text-slate-900'}`}
+                className={`p-2 rounded-xl border transition ${activeTab === 'profile' ? 'bg-slate-100 dark:bg-slate-800 border-yellow-500/40 text-yellow-500' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-500 hover:text-slate-900'}`}
                 title="Profile details"
               >
                 <User size={14} />
               </button>
               <button 
                 onClick={() => setActiveTab('settings')}
-                className={`p-2 rounded-xl border transition ${activeTab === 'settings' ? 'bg-slate-100 dark:bg-slate-800 border-indigo-500/20 text-indigo-600 dark:text-indigo-400' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-500 hover:text-slate-900'}`}
+                className={`p-2 rounded-xl border transition ${activeTab === 'settings' ? 'bg-slate-100 dark:bg-slate-800 border-yellow-500/40 text-yellow-500' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-500 hover:text-slate-900'}`}
                 title="Personalization and settings"
               >
                 <Settings size={14} />
@@ -795,21 +810,155 @@ export default function App() {
         {/* Dynamic Inner Tab Switch Rendering */}
         <div className="flex-1 flex flex-col justify-between min-h-0 overflow-hidden relative">
           {activeTab === 'home' && (
-            <AIChat 
-              conversation={null} // Null is treated as general welcome layout
-              onSendMessage={(text) => handleNewChat('general', text)}
-              onRegenerate={handleRegenerate}
-              onEditMessage={handleEditMessage}
-              onFeedback={(msgId, f) => handleMessageAction(msgId, { feedback: f })}
-              onShare={(msgId, s) => handleMessageAction(msgId, { shared: s })}
-              onUpdateMode={handleUpdateMode}
-              onUpdateWebSearch={handleUpdateWebSearch}
-              onNewChat={handleNewChat}
-              userStats={stats}
-              userSettings={user}
-              onStatsUpdate={setStats}
-              isGenerating={isGenerating}
-              onStopGeneration={handleStopGeneration}
+            <HomeDashboard 
+              user={user}
+              conversations={conversations}
+              onStartChat={(prompt) => {
+                handleNewChat('general', prompt).then(() => {
+                  if (prompt) {
+                    setTimeout(() => handleSendMessage(prompt), 300);
+                  }
+                });
+              }}
+              onOpenVoice={() => setIsLiveVoiceOpen(true)}
+              onNavigateTab={(tab) => setActiveTab(tab)}
+              onSelectConversation={(id) => {
+                setActiveConvId(id);
+                setActiveTab('chats');
+              }}
+            />
+          )}
+
+          {activeTab === 'voice-studio' && (
+            <VoiceStudio 
+              currentVoiceId={(user?.voice as VoiceId) || 'adult_woman'}
+              onSelectVoice={(id) => {
+                if (user) {
+                  setUser({ ...user, voice: id });
+                }
+                localStorage.setItem('panezai_preferred_voice', id);
+                if (token) {
+                  fetch('/api/auth/profile/update', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                    body: JSON.stringify({ voice: id })
+                  }).catch(() => {});
+                }
+              }}
+              onOpenLiveVoice={() => setIsLiveVoiceOpen(true)}
+              token={token}
+            />
+          )}
+
+          {activeTab === 'study' && (
+            <StudyCenter
+              token={token}
+              user={user}
+              onAskTutor={(subject, topic) => {
+                handleNewChat('study').then(() => {
+                  setTimeout(() => handleSendMessage(`I need an expert tutor explanation for: "${subject}" on the topic of "${topic}". Provide a clear breakdown, analogies, and 3 key check questions.`), 300);
+                });
+              }}
+            />
+          )}
+
+          {activeTab === 'coding' && (
+            <CodingStudio
+              token={token}
+              onSendToChat={(codeSnippet) => {
+                handleNewChat('coding').then(() => {
+                  setTimeout(() => handleSendMessage(`Here is my code snippet:\n\n\`\`\`\n${codeSnippet}\n\`\`\`\n\nPlease explain how this works and suggest improvements.`), 300);
+                });
+              }}
+            />
+          )}
+
+          {activeTab === 'research' && (
+            <WebResearchStudio
+              token={token}
+              onSendToChat={(q, summary) => {
+                handleNewChat('general').then(() => {
+                  setTimeout(() => handleSendMessage(`I researched this topic: "${q}".\nSummary:\n${summary}\n\nLet's analyze this further.`), 300);
+                });
+              }}
+              onSpeak={(text) => {
+                if (!text) return;
+                fetch('/api/voice/tts', {
+                  method: 'POST',
+                  headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                  },
+                  body: JSON.stringify({
+                    text: text.slice(0, 400),
+                    voiceId: user?.voice || 'adult_woman'
+                  })
+                })
+                  .then(r => r.json())
+                  .then(d => {
+                    if (d.audioData) {
+                      const audio = new Audio(`data:audio/wav;base64,${d.audioData}`);
+                      audio.play();
+                    } else if (window.speechSynthesis) {
+                      const u = new SpeechSynthesisUtterance(text.slice(0, 300));
+                      window.speechSynthesis.speak(u);
+                    }
+                  })
+                  .catch(() => {
+                    if (window.speechSynthesis) {
+                      const u = new SpeechSynthesisUtterance(text.slice(0, 300));
+                      window.speechSynthesis.speak(u);
+                    }
+                  });
+              }}
+            />
+          )}
+
+          {activeTab === 'translate' && (
+            <TranslationStudio
+              token={token}
+              onSpeak={(text) => {
+                if (!text) return;
+                fetch('/api/voice/tts', {
+                  method: 'POST',
+                  headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                  },
+                  body: JSON.stringify({
+                    text: text.slice(0, 400),
+                    voiceId: user?.voice || 'adult_woman'
+                  })
+                })
+                  .then(r => r.json())
+                  .then(d => {
+                    if (d.audioData) {
+                      const audio = new Audio(`data:audio/wav;base64,${d.audioData}`);
+                      audio.play();
+                    } else if (window.speechSynthesis) {
+                      const u = new SpeechSynthesisUtterance(text.slice(0, 300));
+                      window.speechSynthesis.speak(u);
+                    }
+                  })
+                  .catch(() => {
+                    if (window.speechSynthesis) {
+                      const u = new SpeechSynthesisUtterance(text.slice(0, 300));
+                      window.speechSynthesis.speak(u);
+                    }
+                  });
+              }}
+            />
+          )}
+
+          {activeTab === 'emergency' && (
+            <EmergencyStudio
+              token={token}
+            />
+          )}
+
+          {activeTab === 'help' && (
+            <HelpSupportStudio
+              userEmail={user?.email}
             />
           )}
 
@@ -829,19 +978,6 @@ export default function App() {
               onStatsUpdate={setStats}
               isGenerating={isGenerating}
               onStopGeneration={handleStopGeneration}
-            />
-          )}
-
-          {/* Snapchat-Style Social Chat System */}
-          {activeTab === 'social' && (
-            <SocialChatContainer 
-              currentUser={{
-                name: user?.name || 'Atif Panezai',
-                email: user?.email || 'panezaiatif@gmail.com'
-              }}
-              token={token}
-              onOpenRecharge={() => { setRechargeInitialTab('recharge'); setIsRechargeModalOpen(true); }}
-              onOpenUpgrade={() => { setRechargeInitialTab('plans'); setIsRechargeModalOpen(true); }}
             />
           )}
 
@@ -927,13 +1063,13 @@ export default function App() {
             <span className="text-[9px] font-bold mt-0.5">AI Chat</span>
           </button>
 
-          {/* Social Chat & Snaps */}
+          {/* 3D Study Lab */}
           <button 
-            onClick={() => setActiveTab('social')}
-            className={`flex flex-col items-center justify-center p-1.5 transition-colors duration-150 ${activeTab === 'social' ? 'text-purple-400 font-extrabold' : 'text-slate-400'}`}
+            onClick={() => setActiveTab('study')}
+            className={`flex flex-col items-center justify-center p-1.5 transition-colors duration-150 ${activeTab === 'study' ? 'text-purple-400 font-extrabold' : 'text-slate-400'}`}
           >
-            <PanezaiChatLogo size="xs" variant="icon" />
-            <span className="text-[9px] font-bold mt-0.5">Social</span>
+            <GraduationCap size={18} />
+            <span className="text-[9px] font-bold mt-0.5">3D Lab</span>
           </button>
 
           <button 
@@ -970,6 +1106,12 @@ export default function App() {
         isOpen={isLiveVoiceOpen}
         onClose={() => setIsLiveVoiceOpen(false)}
         token={token}
+        initialVoiceId={(user?.voice as any) || (localStorage.getItem('panezai_preferred_voice') as any) || 'adult_woman'}
+        onVoiceChange={(newVoiceId) => {
+          if (user) {
+            setUser({ ...user, voice: newVoiceId });
+          }
+        }}
       />
 
       {/* Recharge and Upgrade Modal with Rs. 100 default package */}

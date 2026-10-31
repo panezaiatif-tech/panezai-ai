@@ -1,8 +1,12 @@
 import React, { useState } from 'react';
-import { Plus, Search, MessageSquare, Pin, Trash2, Edit3, X, Check, Brain, Code, PenTool, Image as ImageIcon, Sparkles, Mic, Film, Disc3, Radio, AudioLines } from 'lucide-react';
+import { 
+  Plus, Search, MessageSquare, Pin, Trash2, Edit3, X, Check, Brain, Code, 
+  PenTool, Image as ImageIcon, Sparkles, Mic, Film, Disc3, Radio, AudioLines,
+  GraduationCap, Languages, AlertTriangle, HelpCircle, Home, Settings, Compass
+} from 'lucide-react';
 import { Conversation, AIMode } from '../types';
 import PanezaiLogo from './PanezaiLogo';
-import PanezaiChatLogo from './SocialChat/PanezaiChatLogo';
+import CreatorBadge from './CreatorBadge';
 
 interface SidebarProps {
   conversations: Conversation[];
@@ -137,9 +141,9 @@ export default function Sidebar({
           <div className="flex gap-2">
             <button 
               onClick={() => { onNewChat(); onClose(); }}
-              className="flex-1 py-2.5 px-3 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold text-[11px] tracking-wide shadow-lg shadow-indigo-600/15 flex items-center justify-center gap-1.5 transition duration-200"
+              className="flex-1 py-2.5 px-3 rounded-xl bg-gradient-to-r from-purple-600 via-fuchsia-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-black text-[11px] tracking-wide shadow-lg shadow-purple-900/40 flex items-center justify-center gap-1.5 transition duration-200"
             >
-              <Plus size={14} /> New Chat
+              <Plus size={14} className="stroke-[3]" /> New Chat
             </button>
             <button 
               onClick={() => { onClearAllConversations(); onClose(); }}
@@ -153,41 +157,102 @@ export default function Sidebar({
           {/* Real-time Voice Live API Trigger */}
           <button
             onClick={() => { onOpenLiveVoice(); onClose(); }}
-            className="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-indigo-950/60 to-purple-950/60 hover:from-indigo-900/80 hover:to-purple-900/80 border border-indigo-500/30 text-indigo-200 font-bold text-[11px] tracking-wide flex items-center justify-between transition group shadow-sm"
+            className="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-purple-950/70 to-indigo-950/70 hover:from-purple-900/80 hover:to-indigo-900/80 border border-purple-500/30 text-purple-200 font-bold text-[11px] tracking-wide flex items-center justify-between transition group shadow-sm"
           >
             <div className="flex items-center gap-2">
-              <span className="flex h-2 w-2 rounded-full bg-indigo-400 animate-pulse" />
-              <Mic size={14} className="text-indigo-400 group-hover:scale-110 transition-transform" />
-              <span>Live Voice Conversation</span>
+              <span className="flex h-2 w-2 rounded-full bg-purple-400 animate-pulse shadow-sm shadow-purple-400/50" />
+              <Mic size={14} className="text-purple-400 group-hover:scale-110 transition-transform" />
+              <span>Multi-Voice Assistant</span>
             </div>
-            <span className="text-[9px] px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 font-mono">gemini-3.8-live</span>
-          </button>
-
-          {/* Stylish Snapchat-Style Social Chat CTA with bespoke Chat Logo */}
-          <button
-            onClick={() => { onSelectTab('social'); onClose(); }}
-            className={`w-full py-2.5 px-3 rounded-xl border font-bold text-xs tracking-wide flex items-center justify-between transition group shadow-md ${
-              activeTab === 'social'
-                ? 'bg-gradient-to-r from-purple-600 to-pink-600 border-pink-400 text-white shadow-purple-600/30'
-                : 'bg-gradient-to-r from-purple-950/70 via-slate-900 to-pink-950/70 hover:from-purple-900/90 hover:to-pink-900/90 border-purple-500/40 text-purple-200'
-            }`}
-          >
-            <div className="flex items-center gap-2.5">
-              <PanezaiChatLogo size="xs" variant="icon" />
-              <div className="flex flex-col text-left">
-                <span className="text-xs font-black tracking-tight text-white flex items-center gap-1">
-                  PANEZAI Chat
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                </span>
-                <span className="text-[9px] text-purple-300/80 font-medium">Snaps, Calls & Stories</span>
-              </div>
-            </div>
-            <span className="text-[9px] px-1.5 py-0.5 rounded bg-purple-500/30 text-purple-200 font-bold uppercase tracking-wider">
-              Social
+            <span className="text-[9px] px-2 py-0.5 rounded-full bg-purple-500/25 border border-purple-400/30 text-purple-300 font-extrabold uppercase tracking-wider">
+              9 Voices
             </span>
           </button>
 
-          {/* Quick AI Studios Directory */}
+          {/* Primary Hub Directory */}
+          <div className="grid grid-cols-2 gap-1.5 pt-1">
+            <button
+              onClick={() => { onSelectTab('home'); onClose(); }}
+              className={`py-2 px-2.5 rounded-xl text-[11px] font-bold border transition flex items-center justify-center gap-1.5 ${
+                activeTab === 'home'
+                  ? 'bg-purple-600 border-purple-400 text-white font-black shadow-md shadow-purple-900/40'
+                  : 'bg-slate-900/80 border-slate-800 text-slate-300 hover:text-purple-300'
+              }`}
+            >
+              <Home size={13} className={activeTab === 'home' ? 'text-white' : 'text-purple-400'} />
+              <span>Home Hub</span>
+            </button>
+            <button
+              onClick={() => { onSelectTab('voice-studio'); onClose(); }}
+              className={`py-2 px-2.5 rounded-xl text-[11px] font-bold border transition flex items-center justify-center gap-1.5 ${
+                activeTab === 'voice-studio'
+                  ? 'bg-purple-600 border-purple-400 text-white font-black shadow-md shadow-purple-900/40'
+                  : 'bg-slate-900/80 border-slate-800 text-slate-300 hover:text-purple-300'
+              }`}
+            >
+              <Mic size={13} className={activeTab === 'voice-studio' ? 'text-white' : 'text-purple-400'} />
+              <span>9-Voice Studio</span>
+            </button>
+          </div>
+
+          {/* Core Super Studios Directory */}
+          <div className="pt-1 space-y-1">
+            <div className="text-[9px] font-bold text-slate-400 uppercase tracking-wider px-1">
+              Super Studios & Engines
+            </div>
+            <div className="grid grid-cols-2 gap-1.5">
+              <button
+                onClick={() => { onSelectTab('study'); onClose(); }}
+                className={`py-1.5 px-2 rounded-lg text-[10px] font-bold border transition flex items-center justify-center gap-1.5 ${
+                  activeTab === 'study' ? 'bg-purple-600/30 border-purple-400 text-purple-200 font-extrabold shadow-sm shadow-purple-900/30' : 'bg-slate-900/60 border-slate-800 text-slate-400 hover:text-purple-200'
+                }`}
+              >
+                <GraduationCap size={12} className="text-purple-400" /> Study Center
+              </button>
+              <button
+                onClick={() => { onSelectTab('coding'); onClose(); }}
+                className={`py-1.5 px-2 rounded-lg text-[10px] font-bold border transition flex items-center justify-center gap-1.5 ${
+                  activeTab === 'coding' ? 'bg-emerald-600/30 border-emerald-400 text-emerald-200 font-bold' : 'bg-slate-900/60 border-slate-800 text-slate-400 hover:text-white'
+                }`}
+              >
+                <Code size={12} className="text-emerald-400" /> Coding
+              </button>
+              <button
+                onClick={() => { onSelectTab('research'); onClose(); }}
+                className={`py-1.5 px-2 rounded-lg text-[10px] font-bold border transition flex items-center justify-center gap-1.5 ${
+                  activeTab === 'research' ? 'bg-cyan-600/30 border-cyan-400 text-cyan-200 font-bold' : 'bg-slate-900/60 border-slate-800 text-slate-400 hover:text-white'
+                }`}
+              >
+                <Search size={12} className="text-cyan-400" /> Research
+              </button>
+              <button
+                onClick={() => { onSelectTab('translate'); onClose(); }}
+                className={`py-1.5 px-2 rounded-lg text-[10px] font-bold border transition flex items-center justify-center gap-1.5 ${
+                  activeTab === 'translate' ? 'bg-blue-600/30 border-blue-400 text-blue-200 font-bold' : 'bg-slate-900/60 border-slate-800 text-slate-400 hover:text-white'
+                }`}
+              >
+                <Languages size={12} className="text-blue-400" /> Translate
+              </button>
+              <button
+                onClick={() => { onSelectTab('emergency'); onClose(); }}
+                className={`py-1.5 px-2 rounded-lg text-[10px] font-bold border transition flex items-center justify-center gap-1.5 ${
+                  activeTab === 'emergency' ? 'bg-rose-600/30 border-rose-400 text-rose-200' : 'bg-slate-900/60 border-slate-800 text-slate-400 hover:text-white'
+                }`}
+              >
+                <AlertTriangle size={12} className="text-rose-400" /> Emergency
+              </button>
+              <button
+                onClick={() => { onSelectTab('help'); onClose(); }}
+                className={`py-1.5 px-2 rounded-lg text-[10px] font-bold border transition flex items-center justify-center gap-1.5 ${
+                  activeTab === 'help' ? 'bg-purple-600/30 border-purple-400 text-purple-200' : 'bg-slate-900/60 border-slate-800 text-slate-400 hover:text-white'
+                }`}
+              >
+                <HelpCircle size={12} className="text-purple-400" /> Help & Support
+              </button>
+            </div>
+          </div>
+
+          {/* Quick AI Creative Studios */}
           <div className="pt-1 space-y-1">
             <div className="text-[9px] font-bold text-slate-400 uppercase tracking-wider px-1">
               Creative & Audio Studios
@@ -200,7 +265,7 @@ export default function Sidebar({
                     ? 'bg-indigo-600/20 border-indigo-500/50 text-indigo-300'
                     : 'bg-slate-900/60 border-slate-800 text-slate-400 hover:text-white'
                 }`}
-                title="Create and edit images with gemini-3.1-flash-image-preview"
+                title="Create and edit images with gemini-3.1-flash"
               >
                 <Sparkles size={12} className="text-indigo-400" /> Images
               </button>
@@ -211,7 +276,7 @@ export default function Sidebar({
                     ? 'bg-pink-600/20 border-pink-500/50 text-pink-300'
                     : 'bg-slate-900/60 border-slate-800 text-slate-400 hover:text-white'
                 }`}
-                title="Generate video with Veo 3"
+                title="Generate video with Veo"
               >
                 <Film size={12} className="text-pink-400" /> Videos
               </button>
@@ -222,7 +287,7 @@ export default function Sidebar({
                     ? 'bg-emerald-600/20 border-emerald-500/50 text-emerald-300'
                     : 'bg-slate-900/60 border-slate-800 text-slate-400 hover:text-white'
                 }`}
-                title="Generate music with Lyria 3"
+                title="Generate music with Lyria"
               >
                 <Disc3 size={12} className="text-emerald-400" /> Music
               </button>
@@ -267,7 +332,7 @@ export default function Sidebar({
               placeholder="Search chat history..." 
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-slate-950 border border-slate-800 rounded-xl py-2 pl-9 pr-4 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-600 transition"
+              className="w-full bg-slate-950 border border-slate-800 rounded-xl py-2 pl-9 pr-4 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-yellow-400 focus:ring-1 focus:ring-yellow-400/40 transition"
             />
           </div>
         </div>
@@ -279,7 +344,7 @@ export default function Sidebar({
           {pinnedConversations.length > 0 && (
             <div>
               <div className="px-3 text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1.5 flex items-center gap-1.5">
-                <Pin size={10} className="text-indigo-400 fill-indigo-400/20" /> Pinned Chats
+                <Pin size={10} className="text-yellow-400 fill-yellow-400/20" /> Pinned Chats
               </div>
               <div className="space-y-0.5">
                 {pinnedConversations.map(c => (
@@ -341,10 +406,9 @@ export default function Sidebar({
           )}
         </div>
 
-        {/* Quick Assistant Brand Footer */}
-        <div className="p-4 border-t border-slate-800 bg-slate-950/40 text-center">
-          <div className="text-[10px] text-indigo-400 font-bold uppercase tracking-wider">PANEZAI AI Engine v1.0</div>
-          <div className="text-[9px] text-slate-500 mt-0.5">Secure Cloud Sandbox Connected</div>
+        {/* Creator Badge in Sidebar */}
+        <div className="p-3 border-t border-slate-800 bg-slate-950/60">
+          <CreatorBadge variant="compact" className="w-full justify-center" />
         </div>
       </aside>
     </>
@@ -384,7 +448,7 @@ function ChatRow({
       onClick={onSelect}
       className={`
         group flex items-center justify-between px-3 py-2 rounded-xl text-xs cursor-pointer select-none transition-colors duration-150
-        ${active ? 'bg-slate-800 text-white font-semibold' : 'text-slate-400 hover:bg-slate-800/40 hover:text-slate-200'}
+        ${active ? 'bg-purple-600/20 border border-purple-500/40 text-purple-200 font-bold shadow-sm' : 'text-slate-400 hover:bg-slate-800/40 hover:text-slate-200'}
       `}
     >
       <div className="flex items-center gap-2.5 min-w-0 flex-1">
@@ -396,7 +460,7 @@ function ChatRow({
               type="text" 
               value={editTitle}
               onChange={e => setEditTitle(e.target.value)}
-              className="w-full bg-slate-950 text-white text-xs border border-indigo-500 rounded px-1.5 py-0.5 focus:outline-none"
+              className="w-full bg-slate-950 text-white text-xs border border-yellow-400 rounded px-1.5 py-0.5 focus:outline-none"
               autoFocus
               onBlur={onSaveRename}
             />
@@ -411,9 +475,9 @@ function ChatRow({
           <button 
             title={c.pinned ? "Unpin" : "Pin"}
             onClick={(e) => { e.stopPropagation(); onTogglePin(); }}
-            className={`p-1 rounded hover:bg-slate-700 hover:text-white transition ${c.pinned ? 'text-indigo-400' : 'text-slate-500'}`}
+            className={`p-1 rounded hover:bg-slate-700 hover:text-white transition ${c.pinned ? 'text-yellow-400' : 'text-slate-500'}`}
           >
-            <Pin size={11} className={c.pinned ? 'fill-indigo-400/20' : ''} />
+            <Pin size={11} className={c.pinned ? 'fill-yellow-400/20' : ''} />
           </button>
           <button 
             title="Rename"

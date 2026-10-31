@@ -3,7 +3,7 @@ import {
   PenTool, Brain, Code, Briefcase, Sparkles, Mail, FileText, SpellCheck, 
   AlignLeft, Languages, GraduationCap, ClipboardList, Layers, FileCheck, 
   Cpu, Terminal, HelpCircle, Layout, Lightbulb, TrendingUp, Presentation, 
-  ShoppingBag, BookOpen, Image, Video, ArrowRight, MessageSquare, Mic 
+  ShoppingBag, BookOpen, Image, Video, ArrowRight, MessageSquare, Mic, Radio 
 } from 'lucide-react';
 import { AIMode } from '../types';
 
@@ -49,7 +49,8 @@ export default function AITools({ onSelectTool }: AIToolsProps) {
         { name: 'Grammar Corrector', desc: 'Polish your text, improve syntax and sentence flow.', icon: <SpellCheck size={16} />, mode: 'writing', prompt: 'I want you to act as a rigorous grammar checker and editorial polisher. Correct all mistakes, suggest phrasing improvements, and explain changes.' },
         { name: 'Summarizer', desc: 'Condense articles, papers, or logs into clear takeaways.', icon: <AlignLeft size={16} />, mode: 'writing', prompt: 'I want you to act as an intelligence summarizer. Compress my text into clean bullet points, core concepts, and key action items.' },
         { name: 'Translator', desc: 'Translate text between 9+ languages with cultural nuance.', icon: <Languages size={16} />, mode: 'writing', prompt: 'I want you to act as a professional translator. Accurately translate my input into the target language with natural phrasing and correct cultural idioms.' },
-        { name: 'Audio Speech Transcriber', desc: 'Transcribe speech, lectures & voice notes into structured text using gemini-3.5-transcribe.', icon: <Mic size={16} />, mode: 'general', prompt: 'I want you to act as an expert speech-to-text analyst. I will provide spoken words or an audio transcript. Format it with clean punctuation, highlight key action items, and create a structured summary.' }
+        { name: 'Audio Speech Transcriber', desc: 'Transcribe speech, lectures & voice notes into structured text using gemini-3.5-transcribe.', icon: <Mic size={16} />, mode: 'general', prompt: 'I want you to act as an expert speech-to-text analyst. I will provide spoken words or an audio transcript. Format it with clean punctuation, highlight key action items, and create a structured summary.' },
+        { name: '9-Voice AI Assistant', desc: 'Real-time spoken dialogue choosing from 9 youthful, adult, and mature voice personalities.', icon: <Radio size={16} />, mode: 'general', prompt: 'I want you to act as PANEZAI AI Multi-Voice Assistant. Let us engage in spoken conversation. Answer my questions directly, helpfully, and conversationally!' }
       ]
     },
     {
