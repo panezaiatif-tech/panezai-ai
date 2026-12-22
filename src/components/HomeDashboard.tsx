@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { 
   Sparkles, Mic, Image, Video, Search, GraduationCap, Code, 
   Languages, AlertTriangle, ArrowRight, Music, AudioLines, 
-  MessageSquare, Compass, Zap, Flame, Clock, Send, Star, ShieldCheck
+  MessageSquare, Compass, Zap, Flame, Clock, Send, Star, ShieldCheck, Globe
 } from 'lucide-react';
 import PanezaiLogo from './PanezaiLogo';
 import CreatorBadge from './CreatorBadge';
@@ -43,6 +43,15 @@ export default function HomeDashboard({
   };
 
   const featureCards = [
+    {
+      id: 'world',
+      tab: 'world',
+      title: '2026 World Intelligence',
+      badge: '195+ Countries · 2026 Events',
+      desc: '10-point investigative news briefs, Jan–Dec 2026 calendar, sovereign dossiers, Pakistan & Balochistan hub, and live weather radar.',
+      icon: <Globe className="text-cyan-400" size={24} />,
+      bg: 'from-purple-950/70 via-indigo-950/50 to-slate-900 border-purple-500/40 hover:border-purple-400'
+    },
     {
       id: 'voice-studio',
       tab: 'voice-studio',

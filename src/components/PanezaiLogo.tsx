@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
 
 export interface PanezaiLogoProps {
-  variant?: 'full' | 'icon' | 'mark' | 'badge' | 'official';
+  variant?: 'full' | 'icon' | 'mark' | 'badge' | 'official' | 'splash' | 'appIcon';
   size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl';
   animated?: boolean;
   className?: string;
   subtitle?: boolean;
+  showAnniversaryBadge?: boolean;
 }
 
 export default function PanezaiLogo({
@@ -13,100 +14,159 @@ export default function PanezaiLogo({
   size = 'md',
   animated = true,
   className = '',
-  subtitle = true
+  subtitle = true,
+  showAnniversaryBadge = true
 }: PanezaiLogoProps) {
   const [imageError, setImageError] = useState(false);
 
   // Dimensions map for different display contexts
   const sizeMap = {
-    xs: { icon: 24, text: 'text-xs', sub: 'text-[8px]', gap: 'gap-2' },
-    sm: { icon: 32, text: 'text-sm', sub: 'text-[9px]', gap: 'gap-2.5' },
-    md: { icon: 42, text: 'text-base', sub: 'text-[10px]', gap: 'gap-3' },
-    lg: { icon: 56, text: 'text-xl', sub: 'text-xs', gap: 'gap-3.5' },
-    xl: { icon: 76, text: 'text-3xl', sub: 'text-sm', gap: 'gap-4' },
-    '2xl': { icon: 104, text: 'text-4xl', sub: 'text-base', gap: 'gap-5' }
+    xs: { icon: 26, text: 'text-xs', sub: 'text-[7px]', badge: 'text-[7px] px-1 py-0.2', gap: 'gap-1.5' },
+    sm: { icon: 34, text: 'text-sm', sub: 'text-[8.5px]', badge: 'text-[8px] px-1.5 py-0.5', gap: 'gap-2' },
+    md: { icon: 44, text: 'text-base', sub: 'text-[9.5px]', badge: 'text-[9px] px-2 py-0.5', gap: 'gap-2.5' },
+    lg: { icon: 58, text: 'text-xl', sub: 'text-xs', badge: 'text-[10px] px-2.5 py-0.5', gap: 'gap-3' },
+    xl: { icon: 80, text: 'text-2xl', sub: 'text-sm', badge: 'text-xs px-3 py-1', gap: 'gap-3.5' },
+    '2xl': { icon: 110, text: 'text-4xl', sub: 'text-base', badge: 'text-sm px-4 py-1.5', gap: 'gap-4' }
   };
 
   const currentSize = sizeMap[size] || sizeMap.md;
   const iconPx = currentSize.icon;
 
-  // Official Logo Emblem using the user's authentic Chat Panezai artwork
+  // 2027 Anniversary Futuristic AI Emblem with Golden Luxury Ring & Ambient Glow
   const Emblem = (
     <div className={`relative flex items-center justify-center shrink-0 ${className}`}>
-      {/* Ambient purple/fuchsia backlight glow */}
+      {/* Ambient Multi-Layer Glow (Purple, Electric Blue & Luxury Gold) */}
       {animated && (
-        <div 
-          className="absolute inset-0 rounded-2xl bg-gradient-to-tr from-purple-600/60 via-fuchsia-600/40 to-indigo-600/50 blur-md pointer-events-none -z-10 transition-opacity duration-300 group-hover:opacity-100 opacity-80"
-          style={{ 
-            width: iconPx * 1.15, 
-            height: iconPx * 1.15, 
-            left: -iconPx * 0.075, 
-            top: -iconPx * 0.075 
-          }}
-        />
+        <>
+          <div 
+            className="absolute rounded-full bg-gradient-to-tr from-[#7138FF] via-[#FFD700] to-[#00CFFF] blur-md opacity-70 pointer-events-none -z-10 animate-pulse"
+            style={{ 
+              width: iconPx * 1.25, 
+              height: iconPx * 1.25, 
+              left: -iconPx * 0.125, 
+              top: -iconPx * 0.125 
+            }}
+          />
+          <div 
+            className="absolute rounded-full bg-[#FFD700] blur-xl opacity-30 pointer-events-none -z-10"
+            style={{ 
+              width: iconPx * 1.4, 
+              height: iconPx * 1.4, 
+              left: -iconPx * 0.2, 
+              top: -iconPx * 0.2 
+            }}
+          />
+        </>
       )}
 
-      {!imageError ? (
-        <img
-          src="/panezai-logo.png"
-          alt="PANEZAI AI Logo"
-          onError={() => setImageError(true)}
-          className="rounded-xl object-contain shadow-md shadow-purple-950/50 transition-transform duration-300 hover:scale-105 select-none"
-          style={{ 
-            width: `${iconPx}px`, 
-            height: `${iconPx}px`,
-            maxWidth: 'none'
-          }}
-          loading="eager"
-        />
-      ) : (
-        /* Fallback SVG with high fidelity monogram */
-        <svg
-          width={iconPx}
-          height={iconPx}
-          viewBox="0 0 120 120"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          className="rounded-xl transition-transform duration-300 hover:scale-105 select-none shadow-md"
-        >
-          <rect width="120" height="120" rx="28" fill="#0b0416" stroke="#a855f7" strokeWidth="4" />
-          <path d="M34 26 H44 V94 H34 Z" fill="#ffffff" />
-          <path d="M44 26 C58 20 80 22 90 34 C99 44 95 62 82 70 C70 76 54 74 44 72" stroke="#e879f9" strokeWidth="7" strokeLinecap="round" fill="none" />
-          <circle cx="62" cy="28" r="5" fill="#ffffff" />
-          <circle cx="86" cy="40" r="5" fill="#ffffff" />
-          <circle cx="78" cy="66" r="4" fill="#c084fc" />
-          <circle cx="39" cy="90" r="4.5" fill="#a855f7" />
-          <path d="M90 12 Q90 25 103 25 Q90 25 90 38 Q90 25 77 25 Q90 25 90 12 Z" fill="#ffffff" />
-        </svg>
-      )}
+      {/* Futuristic Emblem Container with 2027 Luxury Golden Anniversary Ring */}
+      <div 
+        className="relative rounded-2xl p-[2px] bg-gradient-to-br from-[#FFD700] via-[#7138FF] to-[#00CFFF] shadow-xl shadow-purple-950/60 transition-transform duration-300 hover:scale-105 select-none"
+        style={{ width: `${iconPx}px`, height: `${iconPx}px` }}
+      >
+        <div className="w-full h-full rounded-[14px] bg-[#0c0818] overflow-hidden flex items-center justify-center relative border border-[#FFD700]/40">
+          {!imageError ? (
+            <img
+              src="/panezai-logo.png"
+              alt="PANEZAI AI 2027 Anniversary Emblem"
+              onError={() => setImageError(true)}
+              className="w-full h-full object-contain p-1 rounded-xl select-none"
+              loading="eager"
+            />
+          ) : (
+            /* High-Fidelity 2027 AI Neural Vector Core */
+            <svg
+              width="100%"
+              height="100%"
+              viewBox="0 0 120 120"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              className="select-none"
+            >
+              <defs>
+                <linearGradient id="goldRing" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#FFF3B0" />
+                  <stop offset="40%" stopColor="#FFD700" />
+                  <stop offset="70%" stopColor="#B8860B" />
+                  <stop offset="100%" stopColor="#FFD700" />
+                </linearGradient>
+                <linearGradient id="aiCore" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#7138FF" />
+                  <stop offset="60%" stopColor="#00CFFF" />
+                  <stop offset="100%" stopColor="#B44AFF" />
+                </linearGradient>
+              </defs>
+
+              {/* Deep midnight backdrop with neural grid */}
+              <rect width="120" height="120" rx="24" fill="#0c0818" />
+
+              {/* Luxury Golden Anniversary Ring */}
+              <circle cx="60" cy="60" r="48" stroke="url(#goldRing)" strokeWidth="3" strokeDasharray="6 3" />
+              <circle cx="60" cy="60" r="44" stroke="#7138FF" strokeWidth="1.5" opacity="0.6" />
+
+              {/* Neural Monogram P and AI Sparks */}
+              <path d="M36 28 H50 V92 H36 Z" fill="#ffffff" />
+              <path 
+                d="M50 28 C68 20 90 24 94 42 C98 56 86 68 70 70 C58 72 50 72 50 72" 
+                stroke="url(#aiCore)" 
+                strokeWidth="8" 
+                strokeLinecap="round" 
+                fill="none" 
+              />
+
+              {/* Neural Synapse Nodes */}
+              <circle cx="60" cy="60" r="5" fill="#FFD700" />
+              <circle cx="78" cy="42" r="4.5" fill="#00CFFF" />
+              <circle cx="92" cy="50" r="3.5" fill="#FFFFFF" />
+              <circle cx="43" cy="86" r="4" fill="#7138FF" />
+
+              {/* 2027 Star Burst */}
+              <path d="M60 12 L62 20 L70 22 L62 24 L60 32 L58 24 L50 22 L58 20 Z" fill="#FFD700" />
+            </svg>
+          )}
+
+          {/* Tiny 2027 Gold Corner Crest */}
+          <div className="absolute bottom-0 right-0 px-1 py-0.2 bg-gradient-to-r from-[#FFD700] to-[#FFA500] rounded-tl-md text-[7px] font-black text-slate-950 tracking-tighter select-none shadow-sm">
+            2027
+          </div>
+        </div>
+      </div>
     </div>
   );
 
   // Return emblem only when requested
-  if (variant === 'icon' || variant === 'mark') {
+  if (variant === 'icon' || variant === 'mark' || variant === 'appIcon') {
     return Emblem;
   }
 
   // Official Full Art Poster Display
-  if (variant === 'official') {
+  if (variant === 'official' || variant === 'splash') {
     return (
-      <div className={`relative flex flex-col items-center justify-center p-4 rounded-3xl bg-slate-950/80 border border-purple-500/30 backdrop-blur-xl shadow-2xl shadow-purple-950/60 overflow-hidden text-center ${className}`}>
+      <div className={`relative flex flex-col items-center justify-center p-6 rounded-3xl bg-[#0e0920]/90 border border-[#FFD700]/40 backdrop-blur-2xl shadow-2xl shadow-purple-950/80 overflow-hidden text-center ${className}`}>
         {animated && (
-          <div className="absolute -inset-10 bg-gradient-to-tr from-purple-600/30 via-fuchsia-600/20 to-transparent blur-3xl pointer-events-none -z-10" />
+          <div className="absolute -inset-10 bg-gradient-to-tr from-[#7138FF]/40 via-[#FFD700]/20 to-[#00CFFF]/30 blur-3xl pointer-events-none -z-10 animate-pulse" />
         )}
-        <div className="relative group cursor-pointer">
-          <img
-            src="/panezai-logo.png"
-            alt="PANEZAI AI Official Crest"
-            className="w-48 h-48 sm:w-56 sm:h-56 object-contain rounded-2xl shadow-2xl transition duration-500 group-hover:scale-105"
-          />
+        
+        <div className="relative group cursor-pointer mb-2">
+          {Emblem}
         </div>
-        <div className="mt-4 space-y-1">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-900/50 border border-purple-400/40 text-purple-200 text-xs font-bold uppercase tracking-wider">
-            Official Emblem
+
+        <div className="mt-4 space-y-2">
+          <div className="flex items-center justify-center gap-2">
+            <span className="text-2xl sm:text-3xl font-black tracking-tight text-white font-sans">
+              PANEZAI
+            </span>
+            <span className="px-2.5 py-0.5 rounded-lg text-xs font-black uppercase tracking-wider bg-gradient-to-r from-[#7138FF] via-[#00CFFF] to-[#FFD700] text-slate-950 shadow-md border border-white/40">
+              AI
+            </span>
           </div>
-          <p className="text-xs text-slate-400 max-w-xs mt-1">
-            CHAT PANEZAI — Your Next-Generation Multimodal AI Platform
+
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-[#FFD700]/20 via-purple-900/60 to-[#00CFFF]/20 border border-[#FFD700]/50 text-amber-300 text-xs font-black tracking-widest uppercase">
+            <span>✨ 2027 ANNIVERSARY EDITION ✨</span>
+          </div>
+
+          <p className="text-xs text-slate-300 max-w-xs mx-auto leading-relaxed pt-1">
+            NEW YEAR. NEW IDEAS. NEW INTELLIGENCE.
           </p>
         </div>
       </div>
@@ -116,41 +176,47 @@ export default function PanezaiLogo({
   // Modern compact badge format
   if (variant === 'badge') {
     return (
-      <div className={`inline-flex items-center gap-2.5 px-3 py-1.5 rounded-2xl bg-black/85 border border-purple-500/40 backdrop-blur-md shadow-lg shadow-purple-950/40 select-none ${className}`}>
+      <div className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-2xl bg-[#0c0818]/90 border border-[#FFD700]/50 backdrop-blur-md shadow-lg shadow-purple-950/50 select-none ${className}`}>
         {Emblem}
         <div className="flex items-center gap-1.5">
           <span className="font-black text-xs tracking-wider text-white">
-            PANEZAI
+            PANEZAI AI
           </span>
-          <span className="px-1.5 py-0.5 rounded-md text-[9px] font-black uppercase tracking-wider bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white shadow-sm">
-            AI
+          <span className="px-1.5 py-0.5 rounded-md text-[8px] font-black uppercase tracking-wider bg-gradient-to-r from-[#FFD700] to-[#FFA500] text-slate-950 font-mono shadow-sm">
+            2027
           </span>
         </div>
       </div>
     );
   }
 
-  // Full Brand Logo with Refined Typography
+  // Full Brand Logo with 2027 Anniversary Edition Subtitle
   return (
     <div className={`flex items-center ${currentSize.gap} select-none ${className}`}>
       {Emblem}
       
       <div className="flex flex-col justify-center leading-tight">
-        <div className="flex items-center gap-2">
-          <span className={`font-black tracking-tight text-slate-900 dark:text-white ${currentSize.text} font-sans`}>
+        <div className="flex items-center gap-1.5 sm:gap-2">
+          <span className={`font-black tracking-tight text-white ${currentSize.text} font-sans drop-shadow-sm`}>
             PANEZAI
           </span>
-          <span className="px-2 py-0.5 rounded-lg text-[10px] font-black uppercase tracking-wider bg-gradient-to-r from-purple-600 via-fuchsia-600 to-indigo-600 text-white shadow-md shadow-purple-600/30 border border-white/20">
+          <span className="px-1.5 sm:px-2 py-0.5 rounded-md sm:rounded-lg text-[9px] sm:text-[10px] font-black uppercase tracking-wider bg-gradient-to-r from-[#7138FF] via-[#8c52ff] to-[#00CFFF] text-white shadow-md shadow-purple-600/40 border border-white/20">
             AI
           </span>
+
+          {showAnniversaryBadge && (
+            <span className={`${currentSize.badge} font-black uppercase tracking-wider bg-gradient-to-r from-[#FFD700] to-[#FFA500] text-slate-950 rounded-md shadow-sm font-mono flex items-center gap-1`}>
+              <span>2027</span>
+            </span>
+          )}
         </div>
         
         {subtitle && (
           <div className="flex items-center gap-1.5 mt-0.5">
-            <span className={`${currentSize.sub} font-extrabold tracking-[0.22em] text-purple-400/90 uppercase`}>
-              Think • Create • Learn
+            <span className={`${currentSize.sub} font-black tracking-[0.2em] bg-gradient-to-r from-[#FFD700] via-[#ffffff] to-[#00CFFF] bg-clip-text text-transparent uppercase`}>
+              2027 ANNIVERSARY EDITION
             </span>
-            <span className="w-1.5 h-1.5 rounded-full bg-fuchsia-400 animate-pulse" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FFD700] animate-ping" />
           </div>
         )}
       </div>

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Home, MessageSquare, Image, Briefcase, Settings, User, Sparkles, Menu, X, ArrowLeft, LogOut, Code, GraduationCap, Video, Disc3, Mic, Film, AudioLines } from 'lucide-react';
+import { Home, MessageSquare, Image, Briefcase, Settings, User, Sparkles, Menu, X, ArrowLeft, LogOut, Code, GraduationCap, Video, Disc3, Mic, Film, AudioLines, Globe } from 'lucide-react';
 import LandingPage from './components/LandingPage';
 import Sidebar from './components/Sidebar';
 import AIChat from './components/AIChat';
@@ -21,6 +21,7 @@ import CodingStudio from './components/CodingStudio';
 import TranslationStudio from './components/TranslationStudio';
 import EmergencyStudio from './components/EmergencyStudio';
 import HelpSupportStudio from './components/HelpSupportStudio';
+import { WorldIntelligenceStudio } from './components/WorldIntelligenceStudio';
 import CreatorBadge from './components/CreatorBadge';
 import { VoiceId } from './types/voices';
 import { Conversation, Message, AIMode, UserProfile, UsageStats, FileMetadata } from './types';
@@ -721,6 +722,13 @@ export default function App() {
             </button>
 
             <button 
+              onClick={() => setActiveTab('world')}
+              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${activeTab === 'world' ? 'bg-gradient-to-r from-purple-600 via-indigo-600 to-cyan-600 text-white font-black shadow-md shadow-purple-900/40' : 'text-slate-500 hover:text-cyan-300'}`}
+            >
+              <Globe size={13} className="text-cyan-400" /> World Intelligence
+            </button>
+
+            <button 
               onClick={() => setActiveTab('images')}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${activeTab === 'images' || activeTab === 'create' ? 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-black shadow-md shadow-purple-900/40' : 'text-slate-500 hover:text-slate-900 hover:dark:text-white'}`}
             >
@@ -858,6 +866,42 @@ export default function App() {
                 handleNewChat('study').then(() => {
                   setTimeout(() => handleSendMessage(`I need an expert tutor explanation for: "${subject}" on the topic of "${topic}". Provide a clear breakdown, analogies, and 3 key check questions.`), 300);
                 });
+              }}
+            />
+          )}
+
+          {activeTab === 'world' && (
+            <WorldIntelligenceStudio
+              token={token}
+              onSpeak={(text) => {
+                if (!text) return;
+                fetch('/api/voice/tts', {
+                  method: 'POST',
+                  headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                  },
+                  body: JSON.stringify({
+                    text: text.slice(0, 400),
+                    voiceId: user?.voice || 'adult_woman'
+                  })
+                })
+                  .then(r => r.json())
+                  .then(d => {
+                    if (d.audioData) {
+                      const audio = new Audio(`data:audio/wav;base64,${d.audioData}`);
+                      audio.play();
+                    } else if (window.speechSynthesis) {
+                      const u = new SpeechSynthesisUtterance(text.slice(0, 300));
+                      window.speechSynthesis.speak(u);
+                    }
+                  })
+                  .catch(() => {
+                    if (window.speechSynthesis) {
+                      const u = new SpeechSynthesisUtterance(text.slice(0, 300));
+                      window.speechSynthesis.speak(u);
+                    }
+                  });
               }}
             />
           )}
@@ -1070,6 +1114,15 @@ export default function App() {
           >
             <GraduationCap size={18} />
             <span className="text-[9px] font-bold mt-0.5">3D Lab</span>
+          </button>
+
+          {/* 2026 World Intelligence */}
+          <button 
+            onClick={() => setActiveTab('world')}
+            className={`flex flex-col items-center justify-center p-1.5 transition-colors duration-150 ${activeTab === 'world' ? 'text-cyan-400 font-extrabold' : 'text-slate-400'}`}
+          >
+            <Globe size={18} />
+            <span className="text-[9px] font-bold mt-0.5">World</span>
           </button>
 
           <button 

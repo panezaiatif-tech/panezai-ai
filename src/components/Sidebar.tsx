@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { 
   Plus, Search, MessageSquare, Pin, Trash2, Edit3, X, Check, Brain, Code, 
   PenTool, Image as ImageIcon, Sparkles, Mic, Film, Disc3, Radio, AudioLines,
-  GraduationCap, Languages, AlertTriangle, HelpCircle, Home, Settings, Compass
+  GraduationCap, Languages, AlertTriangle, HelpCircle, Home, Settings, Compass, Globe
 } from 'lucide-react';
 import { Conversation, AIMode } from '../types';
 import PanezaiLogo from './PanezaiLogo';
@@ -201,6 +201,17 @@ export default function Sidebar({
               Super Studios & Engines
             </div>
             <div className="grid grid-cols-2 gap-1.5">
+              <button
+                onClick={() => { onSelectTab('world'); onClose(); }}
+                className={`col-span-2 py-1.5 px-2 rounded-lg text-[10px] font-extrabold border transition flex items-center justify-center gap-1.5 ${
+                  activeTab === 'world'
+                    ? 'bg-gradient-to-r from-purple-600 via-indigo-600 to-cyan-600 border-purple-400 text-white font-black shadow-md shadow-purple-900/40'
+                    : 'bg-purple-950/40 border-purple-700/60 text-purple-300 hover:bg-purple-900/40 hover:text-white'
+                }`}
+              >
+                <Globe size={12} className="text-cyan-400" />
+                <span>2026 World Intelligence</span>
+              </button>
               <button
                 onClick={() => { onSelectTab('study'); onClose(); }}
                 className={`py-1.5 px-2 rounded-lg text-[10px] font-bold border transition flex items-center justify-center gap-1.5 ${

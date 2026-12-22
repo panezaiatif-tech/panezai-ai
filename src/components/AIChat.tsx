@@ -3,11 +3,12 @@ import {
   Sparkles, Send, Paperclip, Mic, Globe, Search, ArrowRight, Copy, RotateCcw, 
   ThumbsUp, ThumbsDown, Share2, Edit2, Play, Square, Brain, Code, PenTool, 
   Trash2, X, Check, FileText, ImageIcon, File, CornerDownRight, Volume2, AlertCircle,
-  Download, FileDown, Printer
+  Download, FileDown, Printer, Heart, Star, Palette
 } from 'lucide-react';
 import { Conversation, Message, AIMode, FileMetadata } from '../types';
 import MarkdownRenderer from './MarkdownRenderer';
 import PanezaiLogo from './PanezaiLogo';
+import { ANNIVERSARY_THEMES, OFFICIAL_BRANDING_2027, type AnniversaryThemeId } from '../types/anniversary';
 
 interface AIChatProps {
   conversation: Conversation | null;
@@ -71,24 +72,44 @@ export default function AIChat({
   const audioChunksRef = useRef<Blob[]>([]);
   const synthRef = useRef<HTMLAudioElement | null>(null);
 
+  // 2027 Anniversary Theme State
+  const [activeThemeId, setActiveThemeId] = useState<AnniversaryThemeId>(() => {
+    return (localStorage.getItem('panezai_2027_theme') as AnniversaryThemeId) || 'royal_purple';
+  });
+  const [showThemeMenu, setShowThemeMenu] = useState(false);
+  const [reactions, setReactions] = useState<Record<string, string>>({});
+  const themeMenuRef = useRef<HTMLDivElement | null>(null);
+
+  const currentTheme = ANNIVERSARY_THEMES[activeThemeId] || ANNIVERSARY_THEMES.royal_purple;
+
+  const handleSelectTheme = (tId: AnniversaryThemeId) => {
+    setActiveThemeId(tId);
+    localStorage.setItem('panezai_2027_theme', tId);
+    setShowThemeMenu(false);
+    showToast(`2027 Theme: ${ANNIVERSARY_THEMES[tId].name}`);
+  };
+
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [conversation?.messages, conversation?.messages.length]);
 
-  // Handle closing export dropdown on click outside
+  // Handle closing dropdown menus on click outside
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (downloadMenuRef.current && !downloadMenuRef.current.contains(event.target as Node)) {
         setShowDownloadMenu(false);
       }
+      if (themeMenuRef.current && !themeMenuRef.current.contains(event.target as Node)) {
+        setShowThemeMenu(false);
+      }
     };
-    if (showDownloadMenu) {
+    if (showDownloadMenu || showThemeMenu) {
       document.addEventListener('mousedown', handleClickOutside);
     }
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
     };
-  }, [showDownloadMenu]);
+  }, [showDownloadMenu, showThemeMenu]);
 
   const showToast = (msg: string) => {
     setToastMessage(msg);
@@ -275,7 +296,11 @@ export default function AIChat({
 
       const data = await response.json();
       if (response.ok && data.audioData) {
-        const audioUrl = `data:audio/mp3;base64,${data.audioData}`;
+        if (window.speechSynthesis) {
+          window.speechSynthesis.cancel();
+        }
+        const mime = data.mimeType || 'audio/wav';
+        const audioUrl = `data:${mime};base64,${data.audioData}`;
         const audio = new Audio(audioUrl);
         synthRef.current = audio;
         setIsSpeaking(messageId);
@@ -626,6 +651,54 @@ message_count: ${conversation.messages.length}
               </span>
             </button>
           )}
+
+          {/* 2027 Anniversary Theme Switcher Dropdown */}
+          <div className="relative" ref={themeMenuRef}>
+            <button
+              onClick={() => setShowThemeMenu(!showThemeMenu)}
+              className="px-3 py-1.5 rounded-xl text-xs font-bold transition-all duration-150 flex items-center gap-1.5 bg-gradient-to-r from-purple-950/80 via-slate-900 to-amber-950/80 border border-[#FFD700]/50 text-amber-300 shadow-md shadow-purple-950/40 hover:brightness-110"
+              title="Switch 2027 Anniversary Theme"
+            >
+              <Palette size={13} className="text-[#FFD700]" />
+              <span className="hidden md:inline font-mono text-[11px]">{currentTheme.name}</span>
+              <span className="text-[9px] px-1 py-0.2 rounded bg-[#FFD700] text-slate-950 font-black">2027</span>
+            </button>
+
+            {showThemeMenu && (
+              <div className="absolute right-0 top-full mt-2 w-72 rounded-2xl bg-[#0e0920] border border-[#FFD700]/60 shadow-2xl shadow-black z-50 p-2 space-y-1 animate-in fade-in duration-150 text-left">
+                <div className="px-3 py-2 border-b border-slate-800 text-[11px] font-black uppercase tracking-wider text-amber-400 flex items-center justify-between">
+                  <span>✨ 2027 Anniversary Themes</span>
+                  <span className="text-[9px] text-slate-400 font-mono">8 Themes</span>
+                </div>
+                <div className="max-h-64 overflow-y-auto space-y-1 pt-1 scrollbar-none">
+                  {(Object.keys(ANNIVERSARY_THEMES) as AnniversaryThemeId[]).map((tId) => {
+                    const th = ANNIVERSARY_THEMES[tId];
+                    const isSelected = activeThemeId === tId;
+                    return (
+                      <button
+                        key={tId}
+                        onClick={() => handleSelectTheme(tId)}
+                        className={`w-full p-2 rounded-xl text-left transition flex items-center justify-between ${
+                          isSelected
+                            ? 'bg-purple-950/80 border border-[#FFD700]/60 text-white font-bold'
+                            : 'hover:bg-slate-900 text-slate-300 hover:text-white'
+                        }`}
+                      >
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          <span className={`w-3.5 h-3.5 rounded-full shrink-0 bg-gradient-to-tr ${th.previewGradient} shadow-sm`} />
+                          <div className="min-w-0">
+                            <div className="text-xs truncate font-medium">{th.name}</div>
+                            <div className="text-[9px] text-slate-400 truncate">{th.subtitle}</div>
+                          </div>
+                        </div>
+                        {isSelected && <Check size={14} className="text-amber-400 shrink-0 ml-1" />}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+          </div>
 
           {/* Download Chat Button & Dropdown */}
           <div className="relative" ref={downloadMenuRef}>
